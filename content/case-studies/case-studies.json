@@ -1,0 +1,4 @@
+{
+  "layout": "case-study.njk",
+  "permalink": "experience/{{ page.fileSlug }}.html"
+}

@@ -1,0 +1,129 @@
+---
+layout: base.njk
+eleventyComputed:
+  title: "{{ services.seo.title }}"
+  description: "{{ services.seo.description }}"
+permalink: "services.html"
+canonical: "services.html"
+navActive: "services"
+---
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="page-hero-inner reveal">
+        <div class="page-hero-text">
+          <p class="page-eyebrow">{{ services.hero.eyebrow }}</p>
+          <h1 class="page-title" data-split>{{ services.hero.title }}</h1>
+          <p class="page-sub">{{ services.hero.subtitle }}</p>
+        </div>
+        <img src="images/monogram-dark.png" width="960" height="498" alt="" class="page-hero-mono" aria-hidden="true">
+      </div>
+    </div>
+  </section>
+
+  <section class="section-process-detail">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="services-eyebrow">{{ services.howItWorks.eyebrow }}</p>
+        <div class="services-head">
+          <h2>{{ services.howItWorks.heading }}</h2>
+          <p>{{ services.howItWorks.subtitle }}</p>
+        </div>
+      </div>
+      <div class="process-detail-list" data-stagger="110">
+        {% for step in services.howItWorks.steps %}
+        <div class="process-detail-item reveal">
+          <span class="process-detail-num">{{ step.num }}</span>
+          <div class="process-detail-body">
+            <span class="process-detail-label">{{ step.label }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% for pillar in services.pillars %}
+  <section class="section-service-detail{% if pillar.onCharcoal %} on-charcoal{% endif %}" id="{{ pillar.id }}">
+    <div class="wrap">
+      <div class="service-detail-grid reveal">
+        <div class="service-detail-head">
+          <span class="service-detail-index">{{ pillar.index }}</span>
+          <h2>{{ pillar.heading }}</h2>
+          <p>{{ pillar.description }}</p>
+        </div>
+        <div class="service-offer-list" data-stagger="70">
+          {% for cap in pillar.capabilities %}
+          <div class="service-offer reveal">
+            <h3>{{ cap.title }}</h3>
+            <p>{{ cap.description }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+
+  <section class="section-engage">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="services-eyebrow">{{ services.waysToWork.eyebrow }}</p>
+        <div class="services-head">
+          <h2>{{ services.waysToWork.heading }}</h2>
+        </div>
+      </div>
+      <div class="engage-grid" data-stagger="90">
+        {% for opt in services.waysToWork.options %}
+        <div class="engage-card reveal">
+          <h3>{{ opt.title }}</h3>
+          <p>{{ opt.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-faq section-faq--compact">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="process-eyebrow">{{ services.faq.eyebrow }}</span>
+        <div class="process-head">
+          <h2>{{ services.faq.heading }}</h2>
+        </div>
+      </div>
+      <div class="faq-accordion">
+        {% for item in services.faq.items %}
+        <details class="faq-item reveal">
+          <summary>
+            <span class="faq-q">{{ item.question }}</span>
+            <span class="faq-toggle" aria-hidden="true"><span class="faq-plus">+</span><span class="faq-minus">−</span></span>
+          </summary>
+          <div class="faq-answer">
+            <p>{{ item.answer }}</p>
+          </div>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {% for item in services.faq.items %}
+      {
+        "@type": "Question",
+        "name": {{ item.question | dump | safe }},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {{ item.answer | dump | safe }}
+        }
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+  </script>

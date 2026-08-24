@@ -1,0 +1,82 @@
+{
+  "seo": {
+    "title": "Strategy, Creative & Systems — Studio 17",
+    "description": "What Studio 17 builds — Strategy, Creative, and Systems — plus how we work: Understand, Diagnose, Build, and the ways to work together."
+  },
+  "hero": {
+    "eyebrow": "SERVICES",
+    "title": "Strategy. Creative. Systems.",
+    "subtitle": "Not a menu of packages — a set of tools we reach for depending on what the problem actually needs. Most engagements pull from more than one."
+  },
+  "howItWorks": {
+    "eyebrow": "HOW IT WORKS",
+    "heading": "Here's how we figure out which one you need.",
+    "subtitle": "No onboarding decks. No junior account managers. Just a direct conversation about what your business actually needs.",
+    "steps": [
+      { "num": 1, "label": "UNDERSTAND", "title": "We learn the business.", "description": "Before we suggest anything, we get into the details — where you are, where you're trying to go, what's working, and what keeps getting in the way." },
+      { "num": 2, "label": "DIAGNOSE", "title": "We find what's missing.", "description": "Not just the obvious symptom. We look for the actual gap between the problem you brought us and the goal you're after." },
+      { "num": 3, "label": "BUILD", "title": "We build the right solution.", "description": "Strategy, creative, systems, or specialized support — shaped around the problem, not a predetermined package. You work directly with Sarah the whole way through." }
+    ]
+  },
+  "pillars": [
+    {
+      "id": "strategy",
+      "onCharcoal": false,
+      "index": "01 / STRATEGY",
+      "heading": "Figure out what needs to happen.",
+      "description": "Before anything gets designed or built, we get clear on the problem — where the business actually stands, and what's really in the way of where it wants to go.",
+      "capabilities": [
+        { "title": "Positioning & brand strategy", "description": "How you talk about the business, who it's for, and why it wins against the alternative." },
+        { "title": "Market & customer research", "description": "Understanding the people you're actually selling to, not the ones you assume you are." },
+        { "title": "Growth roadmaps", "description": "A sequenced plan — what to do first, what to hold off on, and why." },
+        { "title": "Go-to-market planning", "description": "Launch and channel strategy for a new offer, product, or business." }
+      ]
+    },
+    {
+      "id": "creative",
+      "onCharcoal": true,
+      "index": "02 / CREATIVE",
+      "heading": "Make the idea tangible.",
+      "description": "Strategy that stays on a slide doesn't do anything. This is where it becomes a brand, a site, a message people actually notice and remember.",
+      "capabilities": [
+        { "title": "Brand identity", "description": "Logo, visual system, and the guidelines that keep it consistent as the business grows." },
+        { "title": "Web design & development", "description": "Sites built to load fast, hold up on mobile, and say the right thing to the right visitor." },
+        { "title": "Messaging & copy", "description": "The words across your site, deck, and sales materials — sharpened and made consistent." },
+        { "title": "Content & campaigns", "description": "Ongoing content and one-off campaigns built around what you're actually trying to move." },
+        { "title": "Creative direction", "description": "An outside eye on everything you ship, so it looks and sounds like one business." }
+      ]
+    },
+    {
+      "id": "systems",
+      "onCharcoal": false,
+      "index": "03 / SYSTEMS",
+      "heading": "Build what makes it work.",
+      "description": "The unglamorous layer underneath everything else — the workflows, tools, and infrastructure that let the business actually run without you holding it together by hand.",
+      "capabilities": [
+        { "title": "Workflow & automation", "description": "Removing the manual, repetitive work that's eating your week." },
+        { "title": "CRM & ops setup", "description": "Tools configured around how your business actually operates, not a generic template." },
+        { "title": "Digital infrastructure", "description": "The behind-the-scenes plumbing — forms, integrations, hosting — that just works." },
+        { "title": "Reporting & dashboards", "description": "A clear view of what's actually happening in the business, without digging for it." }
+      ]
+    }
+  ],
+  "waysToWork": {
+    "eyebrow": "WAYS TO WORK TOGETHER",
+    "heading": "However it makes sense to start.",
+    "options": [
+      { "title": "Strategy & roadmap engagements", "description": "A focused sprint to get clear on positioning, growth plan, or go-to-market — a defined start and end." },
+      { "title": "Individual projects", "description": "A brand, a website, a systems build — scoped around one clear deliverable." },
+      { "title": "Ongoing partnership", "description": "Month to month, no long contracts. We stay embedded as the strategy, creative, or systems keep evolving." }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "heading": "A few things people usually ask.",
+    "items": [
+      { "question": "How long does an engagement take?", "answer": "It depends on what's being solved — a positioning and messaging pass might take a few weeks, while an ongoing systems build runs month to month for as long as it's useful. We'll scope it honestly during Understand and Diagnose." },
+      { "question": "Do I need to know which service I need?", "answer": "No. Most people come to us with a problem, not a service request. Figuring out whether it's a strategy gap, a creative gap, or a systems gap is part of the work." },
+      { "question": "Is there a contract?", "answer": "No long-term contracts — engagements run month to month, and you can step off whenever it stops making sense." },
+      { "question": "Who will I actually work with?", "answer": "Sarah, directly. No account managers, no hand-offs to a junior team you've never spoken to." }
+    ]
+  }
+}

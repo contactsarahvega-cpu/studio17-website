@@ -1,0 +1,58 @@
+---
+layout: base.njk
+title: "{{ title }} — Studio 17"
+description: "{{ outcome }}"
+navActive: "experience"
+---
+  <section class="page-hero case-study-detail-hero">
+    <div class="wrap reveal">
+      <p class="page-eyebrow">{{ industry }}</p>
+      <h1 class="page-title case-study-detail-title">{{ title }}</h1>
+      <p class="case-study-detail-client">{{ client }}</p>
+      {% if tags %}
+      <div class="case-study-detail-tags">
+        {% for tag in tags %}<span class="industry-pill">{{ tag }}</span>{% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="section-contact case-study-detail-body">
+    <div class="wrap">
+      {% if problem %}
+      <div class="case-study-detail-block reveal">
+        <h2>The problem</h2>
+        <p>{{ problem }}</p>
+      </div>
+      {% endif %}
+
+      {% if whatWeBuilt %}
+      <div class="case-study-detail-block reveal">
+        <h2>What we built</h2>
+        <p>{{ whatWeBuilt }}</p>
+      </div>
+      {% endif %}
+
+      {% if images and images.length %}
+      <div class="case-study-detail-images">
+        {% for img in images %}<img src="{{ img }}" alt="{{ title }}" loading="lazy">{% endfor %}
+      </div>
+      {% endif %}
+
+      {% if outcome %}
+      <div class="case-study-detail-block reveal">
+        <h2>Outcome</h2>
+        <p>{{ outcome }}</p>
+      </div>
+      {% endif %}
+
+      {% if testimonialQuote %}
+      <div class="case-study-detail-testimonial reveal">
+        <p>"{{ testimonialQuote }}"</p>
+        {% if testimonialAttribution %}<span>{{ testimonialAttribution }}</span>{% endif %}
+      </div>
+      {% endif %}
+
+      <a href="experience.html" class="btn btn--ghost">← Back to Experience</a>
+    </div>
+  </section>

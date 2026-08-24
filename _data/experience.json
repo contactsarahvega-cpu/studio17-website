@@ -1,0 +1,47 @@
+{
+  "seo": {
+    "title": "Experience Across Industries — Studio 17",
+    "description": "Studio 17's experience spans different businesses, brands, and industries — the common thread is figuring out what's needed and building the right solution."
+  },
+  "hero": {
+    "eyebrow": "EXPERIENCE",
+    "title": "Different businesses. Different problems. One way of working.",
+    "subtitle": "Studio 17 isn't built around one specialty. It's built on years of hands-on work across brands, businesses, and industries — figuring out what each one actually needed, then building it."
+  },
+  "stats": [
+    { "count": 5, "suffix": "+", "label": "years building" },
+    { "count": 20, "suffix": "+", "label": "brands + businesses" },
+    { "count": 10, "suffix": "+", "label": "industries" }
+  ],
+  "showsUp": {
+    "eyebrow": "WHERE THAT EXPERIENCE SHOWS UP",
+    "heading": "The same three tools, applied across every industry.",
+    "subtitle": "The deliverable changes. The approach doesn't.",
+    "pillars": [
+      { "title": "Strategy", "description": "Brand positioning, social & content strategy, SEO strategy, growth and go-to-market planning." },
+      { "title": "Creative", "description": "Website design & development, content creation, email & newsletter, PR & media outreach, creator partnerships." },
+      { "title": "Systems", "description": "Marketing systems & workflows, paid media management, the digital infrastructure behind it all." }
+    ]
+  },
+  "industries": {
+    "eyebrow": "INDUSTRIES",
+    "heading": "Across more industries than most agencies touch.",
+    "items": ["E-Commerce", "Finance", "Technology", "Professional Services", "Healthcare", "Manufacturing", "Product-Based Business", "Automotive", "Service-Based Business", "Community Organizations", "Real Estate", "Influencer Management", "Food & Restaurant", "Software & SaaS"]
+  },
+  "clients": {
+    "eyebrow": "SELECTED CLIENTS + PARTNERS",
+    "items": [
+      { "name": "BNI", "logo": "images/client-bni.png", "width": 263, "height": 150, "tag": "BUSINESS NETWORKING" },
+      { "name": "Fundación Hospital Pediátrico", "logo": "images/client-fundacion.png", "width": 662, "height": 165, "tag": "HEALTHCARE / NONPROFIT" },
+      { "name": "PNF Accountants & Advisors", "logo": "images/client-pnf.png", "width": 561, "height": 150, "tag": "ACCOUNTING & ADVISORY" },
+      { "name": "Plina", "logo": "images/client-plina.webp", "width": 90, "height": 48, "tag": "CONSUMER BRAND" },
+      { "name": "The Airport Curator", "logo": "images/client-airportcurator.png", "width": 337, "height": 150, "tag": "TRAVEL RETAIL" },
+      { "name": "Speechify", "logo": "images/speechify-logo-v2.svg", "width": 130, "height": 23, "tag": "TECHNOLOGY" }
+    ]
+  },
+  "closingCta": {
+    "heading": "Want to see if we're a fit for your business?",
+    "buttonLabel": "Start a Conversation",
+    "buttonHref": "contact.html"
+  }
+}

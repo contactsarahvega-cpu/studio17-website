@@ -1,0 +1,115 @@
+---
+layout: base.njk
+eleventyComputed:
+  title: "{{ home.seo.title }}"
+  description: "{{ home.seo.description }}"
+permalink: "index.html"
+canonical: ""
+navActive: "home"
+---
+  <section class="section-hero">
+    <div class="wrap">
+      <h1 class="hero-title" data-split>{{ home.hero.title }}</h1>
+      <p class="hero-sub">{{ home.hero.subtitle }}</p>
+      <div class="hero-ctas">
+        <a href="{{ home.hero.primaryCtaHref }}" class="btn btn--solid">{{ home.hero.primaryCtaLabel }}</a>
+        <a href="{{ home.hero.secondaryCtaHref }}" class="btn btn--ghost">{{ home.hero.secondaryCtaLabel }}</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker-band" aria-hidden="true">
+    <div class="ticker-track">
+      {% for word in home.ticker %}<span>{{ word }}</span><span class="dot"></span>{% endfor %}{% for word in home.ticker %}<span>{{ word }}</span><span class="dot"></span>{% endfor %}
+    </div>
+  </div>
+
+  <section class="section-trusted" id="trusted">
+    <div class="wrap">
+      <p class="trusted-eyebrow">SELECTED CLIENTS + PARTNERS</p>
+      <div class="marquee">
+        <div class="marquee-track">
+          {% for c in home.clients %}<img src="{{ c.logo }}" width="{{ c.width }}" height="{{ c.height }}" alt="{{ c.name }}" class="marquee-item">
+          {% endfor %}{% for c in home.clients %}<img src="{{ c.logo }}" width="{{ c.width }}" height="{{ c.height }}" alt="{{ c.name }}" class="marquee-item">
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-stats">
+    <div class="wrap">
+      <div class="stats-split reveal">
+        <div class="stats-head">
+          <span class="stats-eyebrow">{{ home.stats.eyebrow }}</span>
+          <h2>{{ home.stats.heading }}</h2>
+          <p>{{ home.stats.subtitle }}</p>
+        </div>
+        <div class="stats-grid" data-stagger="90">
+          {% for s in home.stats.items %}
+          <div class="stat-item reveal">
+            <div class="stat-num" data-count="{{ s.count }}" data-suffix="{{ s.suffix }}">{{ s.count }}{{ s.suffix }}</div>
+            <div class="stat-label">{{ s.label }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-services" id="what-we-do">
+    <div class="wrap">
+      <p class="services-eyebrow reveal">{{ home.servicesPreview.eyebrow }}</p>
+      <div class="services-head reveal">
+        <h2>{{ home.servicesPreview.heading }}</h2>
+        <p>{{ home.servicesPreview.subtitle }}</p>
+      </div>
+      <div class="engage-grid" data-stagger="90">
+        {% for item in home.servicesPreview.items %}
+        <div class="engage-card reveal">
+          <span class="service-detail-index">{{ item.index }}</span>
+          <h3>{{ item.title }}</h3>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="services-preview-cta reveal">
+        <a href="{{ home.servicesPreview.ctaHref }}" class="btn btn--ghost">{{ home.servicesPreview.ctaLabel }}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-process" id="process">
+    <div class="wrap">
+      <span class="process-eyebrow reveal">{{ home.howItWorks.eyebrow }}</span>
+      <div class="process-head reveal">
+        <h2>{{ home.howItWorks.heading }}</h2>
+        <p>{{ home.howItWorks.subtitle }}</p>
+      </div>
+      <div class="process-grid" data-stagger="110">
+        {% for step in home.howItWorks.steps %}
+        <div class="process-card reveal">
+          <span class="process-num" aria-hidden="true">{{ step.num }}</span>
+          <span class="process-label">{{ step.label }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-testimonial">
+    <div class="wrap testimonial-wrap reveal">
+      <p class="testimonial-quote"><span class="qmark">"</span>{{ home.testimonial.quote }}<span class="qmark">"</span></p>
+      <p class="testimonial-attr">{{ home.testimonial.attribution }}</p>
+    </div>
+  </section>
+
+  <section class="section-cta">
+    <div class="wrap reveal">
+      <h2>{{ home.closingCta.heading }}</h2>
+      <div class="cta-buttons">
+        <a href="{{ home.closingCta.buttonHref }}" class="btn btn--solid">{{ home.closingCta.buttonLabel }}</a>
+      </div>
+    </div>
+  </section>

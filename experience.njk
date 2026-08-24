@@ -1,0 +1,113 @@
+---
+layout: base.njk
+eleventyComputed:
+  title: "{{ experience.seo.title }}"
+  description: "{{ experience.seo.description }}"
+permalink: "experience.html"
+canonical: "experience.html"
+navActive: "experience"
+---
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="page-hero-inner reveal">
+        <div class="page-hero-text">
+          <p class="page-eyebrow">{{ experience.hero.eyebrow }}</p>
+          <h1 class="page-title" data-split>{{ experience.hero.title }}</h1>
+          <p class="page-sub">{{ experience.hero.subtitle }}</p>
+        </div>
+        <img src="images/monogram-dark.png" width="960" height="498" alt="" class="page-hero-mono" aria-hidden="true">
+      </div>
+    </div>
+  </section>
+
+  <section class="section-stats">
+    <div class="wrap">
+      <div class="stats-grid" data-stagger="90">
+        {% for s in experience.stats %}
+        <div class="stat-item reveal">
+          <div class="stat-num" data-count="{{ s.count }}" data-suffix="{{ s.suffix }}">{{ s.count }}{{ s.suffix }}</div>
+          <div class="stat-label">{{ s.label }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-service-detail on-charcoal">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="services-eyebrow">{{ experience.showsUp.eyebrow }}</p>
+        <div class="services-head">
+          <h2>{{ experience.showsUp.heading }}</h2>
+          <p>{{ experience.showsUp.subtitle }}</p>
+        </div>
+      </div>
+      <div class="service-offer-list service-offer-list--cols3" data-stagger="90">
+        {% for p in experience.showsUp.pillars %}
+        <div class="service-offer reveal">
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-industries">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="services-eyebrow">{{ experience.industries.eyebrow }}</p>
+        <div class="services-head">
+          <h2>{{ experience.industries.heading }}</h2>
+        </div>
+      </div>
+      <div class="industries-list reveal">
+        {% for ind in experience.industries.items %}<span class="industry-pill">{{ ind }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% if collections.caseStudies.length %}
+  <section class="section-case-studies">
+    <div class="wrap">
+      <p class="trusted-eyebrow reveal">CASE STUDIES</p>
+      <div class="case-study-grid" data-stagger="90">
+        {% for cs in collections.caseStudies %}
+        <a href="{{ cs.url }}" class="case-study-card reveal">
+          {% if cs.data.logo %}<img src="{{ cs.data.logo }}" alt="{{ cs.data.client }}" class="case-study-card-logo">{% endif %}
+          <span class="work-card-tag">{{ cs.data.industry }}</span>
+          <h3>{{ cs.data.title }}</h3>
+          <p>{{ cs.data.client }}</p>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="section-work-grid">
+    <div class="wrap">
+      <p class="trusted-eyebrow reveal">{{ experience.clients.eyebrow }}</p>
+      <div class="work-grid" data-stagger="70">
+        {% for c in experience.clients.items %}
+        <div class="work-card reveal">
+          <img src="{{ c.logo }}" width="{{ c.width }}" height="{{ c.height }}" loading="lazy" alt="{{ c.name }}" class="work-card-logo">
+          <div>
+            <span class="work-card-tag">{{ c.tag }}</span>
+            <div class="work-card-name">{{ c.name }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-cta">
+    <div class="wrap reveal">
+      <h2>{{ experience.closingCta.heading }}</h2>
+      <div class="cta-buttons">
+        <a href="{{ experience.closingCta.buttonHref }}" class="btn btn--solid">{{ experience.closingCta.buttonLabel }}</a>
+      </div>
+    </div>
+  </section>

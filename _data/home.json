@@ -1,0 +1,64 @@
+{
+  "seo": {
+    "title": "Studio 17 — We build what's missing.",
+    "description": "Studio 17 is a strategy, creative, and systems studio. Bring us the problem — we'll figure out what needs to happen next, then build the right solution."
+  },
+  "hero": {
+    "title": "We build what's missing.",
+    "subtitle": "Bring us the problem. We'll figure out the strategy, creative, systems, or team it takes to solve it.",
+    "primaryCtaLabel": "Start a Conversation",
+    "primaryCtaHref": "contact.html",
+    "secondaryCtaLabel": "See Our Experience",
+    "secondaryCtaHref": "experience.html"
+  },
+  "ticker": ["STRATEGY", "BRAND", "CREATIVE", "CONTENT", "SYSTEMS", "GROWTH"],
+  "clients": [
+    { "name": "PNF Accountants & Advisors", "logo": "images/client-pnf.png", "width": 561, "height": 150 },
+    { "name": "BNI", "logo": "images/client-bni.png", "width": 263, "height": 150 },
+    { "name": "Plina", "logo": "images/client-plina.webp", "width": 90, "height": 48 },
+    { "name": "Fundación Hospital Pediátrico", "logo": "images/client-fundacion.png", "width": 662, "height": 165 },
+    { "name": "Speechify", "logo": "images/speechify-logo-v2.svg", "width": 130, "height": 23 },
+    { "name": "The Airport Curator", "logo": "images/client-airportcurator.png", "width": 337, "height": 150 }
+  ],
+  "stats": {
+    "eyebrow": "EXPERIENCE",
+    "heading": "Built on real experience.",
+    "subtitle": "5+ years, 20+ brands and businesses, and 10+ industries — the experience behind Studio 17.",
+    "items": [
+      { "count": 5, "suffix": "+", "label": "years building" },
+      { "count": 20, "suffix": "+", "label": "brands + businesses" },
+      { "count": 10, "suffix": "+", "label": "industries" }
+    ]
+  },
+  "servicesPreview": {
+    "eyebrow": "SERVICES",
+    "heading": "Strategy. Creative. Systems.",
+    "subtitle": "Different problems need different answers.",
+    "items": [
+      { "index": "01 / STRATEGY", "title": "Figure out what needs to happen." },
+      { "index": "02 / CREATIVE", "title": "Make the idea tangible." },
+      { "index": "03 / SYSTEMS", "title": "Build what makes it work." }
+    ],
+    "ctaLabel": "See All Services",
+    "ctaHref": "services.html"
+  },
+  "howItWorks": {
+    "eyebrow": "HOW IT WORKS",
+    "heading": "Simple by design.",
+    "subtitle": "No onboarding decks. No junior account managers. Just a direct conversation about what your business actually needs.",
+    "steps": [
+      { "num": 1, "label": "UNDERSTAND", "title": "We learn the business.", "description": "Where you are, where you're going, what's working and what keeps getting in the way." },
+      { "num": 2, "label": "DIAGNOSE", "title": "We find what's missing.", "description": "Not just the obvious symptom. We look for the actual gap between the problem and the goal." },
+      { "num": 3, "label": "BUILD", "title": "We build the right solution.", "description": "Strategy, creative, systems or specialized support — shaped around the problem, not a predetermined package." }
+    ]
+  },
+  "testimonial": {
+    "quote": "Working with Studio 17 brought clarity to areas of my business I didn't even realize were holding me back. I finally had a clear direction to move forward.",
+    "attribution": "Bryce — Founder"
+  },
+  "closingCta": {
+    "heading": "Not sure what you need? Let's start there.",
+    "buttonLabel": "Start a Conversation",
+    "buttonHref": "contact.html"
+  }
+}

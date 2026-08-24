@@ -1,0 +1,271 @@
+---
+layout: base.njk
+title: "Start a Conversation — Studio 17"
+description: "Start a conversation with Studio 17. Tell us what you're working on — strategy, creative, or systems — and we'll figure out what needs to happen next."
+permalink: "contact.html"
+canonical: "contact.html"
+navActive: null
+extraScripts: |
+  <script>
+    (function () {
+      var form = document.getElementById('inquiryForm');
+      var panels = form.querySelectorAll('.inquiry-panel');
+      var stepIndicators = document.querySelectorAll('.inquiry-step');
+      var serviceOptions = document.querySelectorAll('.service-option');
+      var serviceInput = document.getElementById('fieldServiceInterest');
+      var current = 1;
+
+      function showPanel(step) {
+        panels.forEach(function (p) {
+          p.classList.toggle('is-active', p.getAttribute('data-panel') === String(step));
+        });
+        stepIndicators.forEach(function (s) {
+          var n = parseInt(s.getAttribute('data-step-indicator'), 10);
+          s.classList.toggle('is-active', n === step);
+          s.classList.toggle('is-done', n < step);
+        });
+        current = step;
+        var heading = form.querySelector('[data-panel="' + step + '"] h2');
+        if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+      }
+
+      serviceOptions.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          serviceOptions.forEach(function (o) { o.classList.remove('is-selected'); });
+          opt.classList.add('is-selected');
+          serviceInput.value = opt.getAttribute('data-service');
+        });
+      });
+
+      function validatePanel(step) {
+        var errorEl = document.getElementById('error' + step);
+        if (errorEl) errorEl.textContent = '';
+        if (step === 1) {
+          if (!serviceInput.value) {
+            if (errorEl) errorEl.textContent = 'Pick an option to continue.';
+            return false;
+          }
+          return true;
+        }
+        var panel = form.querySelector('[data-panel="' + step + '"]');
+        var required = panel.querySelectorAll('[required]');
+        var ok = true;
+        var firstBad = null;
+        required.forEach(function (field) {
+          var bad = field.value.trim() === '';
+          if (field.type === 'email' && !bad) {
+            bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim());
+          }
+          if (bad) { ok = false; if (!firstBad) firstBad = field; }
+        });
+        if (!ok) {
+          if (errorEl) errorEl.textContent = 'Please fill in all fields before continuing.';
+          if (firstBad) firstBad.focus();
+        }
+        return ok;
+      }
+
+      form.querySelectorAll('[data-next]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (validatePanel(current)) {
+            showPanel(parseInt(btn.getAttribute('data-next'), 10));
+          }
+        });
+      });
+      form.querySelectorAll('[data-back]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showPanel(parseInt(btn.getAttribute('data-back'), 10));
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        if (!validatePanel(4)) { e.preventDefault(); return; }
+        var submitBtn = document.getElementById('inquirySubmitBtn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+        // No preventDefault here: this is a real form submission. The browser
+        // POSTs natively to Netlify (action="thank-you.html"), which is what
+        // actually captures the submission -- no fetch/AJAX timing involved,
+        // so there's nothing for a browser's navigation/gesture policy to block.
+      });
+    })();
+  </script>
+---
+  <section class="page-hero">
+    <div class="wrap reveal">
+      <p class="page-eyebrow">GET IN TOUCH</p>
+      <h1 class="page-title" data-split>Not sure what you need? Let's start there.</h1>
+      <p class="page-sub">Tell us what's going on in the business — even if it's messy or half-formed. We'll figure out the rest together.</p>
+    </div>
+  </section>
+
+  <section class="section-contact">
+    <div class="wrap">
+      <div class="inquiry-wrap reveal">
+
+        <div class="inquiry-steps" id="inquirySteps">
+          <div class="inquiry-step is-active" data-step-indicator="1">
+            <div class="inquiry-step-num">1</div>
+            <span class="inquiry-step-label">Basics</span>
+          </div>
+          <div class="inquiry-step-line"></div>
+          <div class="inquiry-step" data-step-indicator="2">
+            <div class="inquiry-step-num">2</div>
+            <span class="inquiry-step-label">You</span>
+          </div>
+          <div class="inquiry-step-line"></div>
+          <div class="inquiry-step" data-step-indicator="3">
+            <div class="inquiry-step-num">3</div>
+            <span class="inquiry-step-label">Business</span>
+          </div>
+          <div class="inquiry-step-line"></div>
+          <div class="inquiry-step" data-step-indicator="4">
+            <div class="inquiry-step-num">4</div>
+            <span class="inquiry-step-label">Final details</span>
+          </div>
+        </div>
+
+        <form class="inquiry-form" name="inquiry" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field" id="inquiryForm">
+          <input type="hidden" name="form-name" value="inquiry">
+          <p style="display:none;">
+            <label>Don't fill this out if you're human: <input name="bot-field"></label>
+          </p>
+          <input type="hidden" name="service_interest" id="fieldServiceInterest">
+
+          <!-- STEP 1: what they're looking for help with -->
+          <div class="inquiry-panel is-active" data-panel="1">
+            <span class="inquiry-panel-label">Step one</span>
+            <h2>What are you looking for help with?</h2>
+            <p class="inquiry-panel-sub">Pick whichever is closest — we'll dig into the specifics on the call.</p>
+            <div class="service-options" id="serviceOptions">
+              <div class="service-option" data-service="Strategy & Systems">
+                <div class="service-option-radio"></div>
+                <div>
+                  <p class="service-option-title">Strategy &amp; Systems</p>
+                  <p class="service-option-desc">1:1 sessions plus infrastructure built around your business.</p>
+                </div>
+              </div>
+              <div class="service-option" data-service="Brand & Visibility Advisory">
+                <div class="service-option-radio"></div>
+                <div>
+                  <p class="service-option-title">Brand &amp; Visibility Advisory</p>
+                  <p class="service-option-desc">Ongoing strategic partner for content, brand, and direction.</p>
+                </div>
+              </div>
+              <div class="service-option" data-service="Marketing Gap Audit">
+                <div class="service-option-radio"></div>
+                <div>
+                  <p class="service-option-title">Marketing Gap Audit</p>
+                  <p class="service-option-desc">A focused session to identify what's broken and what to fix first.</p>
+                </div>
+              </div>
+              <div class="service-option" data-service="Content & Execution Support">
+                <div class="service-option-radio"></div>
+                <div>
+                  <p class="service-option-title">Content &amp; Execution Support</p>
+                  <p class="service-option-desc">Social media, templates, newsletters, email, or PR.</p>
+                </div>
+              </div>
+              <div class="service-option" data-service="Not sure yet">
+                <div class="service-option-radio"></div>
+                <div>
+                  <p class="service-option-title">Not sure yet</p>
+                  <p class="service-option-desc">That's fine. We'll figure it out together.</p>
+                </div>
+              </div>
+            </div>
+            <p class="inquiry-error" id="error1"></p>
+            <div class="inquiry-nav">
+              <span></span>
+              <button type="button" class="btn btn--solid" data-next="2">Next</button>
+            </div>
+          </div>
+
+          <!-- STEP 2: basic info -->
+          <div class="inquiry-panel" data-panel="2">
+            <span class="inquiry-panel-label">Step two</span>
+            <h2>A little about you.</h2>
+            <p class="inquiry-panel-sub">So we know who we're talking to.</p>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="fieldFirstName">First name</label>
+                <input type="text" id="fieldFirstName" name="first_name" required>
+              </div>
+              <div class="form-field">
+                <label for="fieldLastName">Last name</label>
+                <input type="text" id="fieldLastName" name="last_name" required>
+              </div>
+            </div>
+            <div class="form-field" style="margin-top:16px;">
+              <label for="fieldEmail">Email address</label>
+              <input type="email" id="fieldEmail" name="email" required>
+            </div>
+            <p class="inquiry-error" id="error2"></p>
+            <div class="inquiry-nav">
+              <button type="button" class="inquiry-back" data-back="1">← Back</button>
+              <button type="button" class="btn btn--solid" data-next="3">Next</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: business info -->
+          <div class="inquiry-panel" data-panel="3">
+            <span class="inquiry-panel-label">Step three</span>
+            <h2>A little about your business.</h2>
+            <p class="inquiry-panel-sub">This helps us come prepared so we make the most of the call.</p>
+            <div class="form-field">
+              <label for="fieldBusiness">Business name</label>
+              <input type="text" id="fieldBusiness" name="business_name" required>
+            </div>
+            <div class="form-field" style="margin-top:16px;">
+              <label for="fieldAbout">What does your business do?</label>
+              <textarea id="fieldAbout" name="about_business" required placeholder="Give us a quick overview of what you do and who you serve."></textarea>
+            </div>
+            <div class="form-field" style="margin-top:16px;">
+              <label for="fieldChallenge">What's your biggest challenge right now?</label>
+              <textarea id="fieldChallenge" name="challenge" required placeholder="Be as specific as you can. The more honest, the better."></textarea>
+            </div>
+            <p class="inquiry-error" id="error3"></p>
+            <div class="inquiry-nav">
+              <button type="button" class="inquiry-back" data-back="2">← Back</button>
+              <button type="button" class="btn btn--solid" data-next="4">Next</button>
+            </div>
+          </div>
+
+          <!-- STEP 4: final details -->
+          <div class="inquiry-panel" data-panel="4">
+            <span class="inquiry-panel-label">Step four</span>
+            <h2>Final details.</h2>
+            <p class="inquiry-panel-sub">Last thing, then you can pick a time to talk.</p>
+            <div class="form-field">
+              <label for="fieldBudget">Monthly marketing budget (approximate)</label>
+              <select id="fieldBudget" name="budget" required>
+                <option value="" disabled selected>Select a range</option>
+                <option>Under $500/mo</option>
+                <option>$500 to $1,000/mo</option>
+                <option>$1,000 to $2,500/mo</option>
+                <option>$2,500 to $5,000/mo</option>
+                <option>$5,000+/mo</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <p class="inquiry-error" id="error4"></p>
+            <div class="inquiry-nav">
+              <button type="button" class="inquiry-back" data-back="3">← Back</button>
+              <button type="submit" class="btn btn--solid" id="inquirySubmitBtn">Book My Free Call</button>
+            </div>
+            <p class="form-note" style="margin-top:14px;font-size:13px;color:var(--muted-light);">Your info stays private. No spam, ever. Submitting takes you straight to the booking calendar.</p>
+          </div>
+        </form>
+      </div>
+
+      <div class="contact-direct">
+        <h3>PREFER TO REACH OUT DIRECTLY?</h3>
+        <div class="contact-direct-list">
+          <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+          <a href="{{ site.instagramUrl }}" target="_blank" rel="noopener">Instagram — @thestudio17co</a>
+          <a href="{{ site.linkedinUrl }}" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p class="contact-direct-note">Work directly with Sarah. Month to month, no long contracts, nationwide.</p>
+      </div>
+    </div>
+  </section>

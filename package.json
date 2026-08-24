@@ -1,0 +1,23 @@
+{
+  "name": "studio17-website",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/contactsarahvega-cpu/studio17-website.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/contactsarahvega-cpu/studio17-website/issues"
+  },
+  "homepage": "https://github.com/contactsarahvega-cpu/studio17-website#readme",
+  "description": "",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.6"
+  }
+}

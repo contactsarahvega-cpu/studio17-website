@@ -1,0 +1,33 @@
+---
+title: "Thanks — Studio 17"
+permalink: "thank-you.html"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>{{ title }}</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ site.bookingUrl }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .redirect-screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:22px;}
+  .redirect-logo{max-width:150px;}
+  .redirect-screen h1{font-size:clamp(26px,4vw,36px);font-weight:800;color:var(--ink-text);max-width:520px;}
+  .redirect-screen p{font-size:16px;color:var(--muted-light);max-width:440px;line-height:1.6;}
+</style>
+</head>
+<body>
+  <div class="redirect-screen">
+    <img src="images/logo-dark.png" width="709" height="195" alt="Studio 17 logo" class="redirect-logo">
+    <h1>Got it — taking you to the calendar.</h1>
+    <p>If nothing happens in a few seconds, your browser may be blocking the redirect.</p>
+    <a href="{{ site.bookingUrl }}" class="btn btn--solid">Book My Free Call</a>
+  </div>
+  <script>window.location.replace({{ site.bookingUrl | dump | safe }});</script>
+</body>
+</html>
