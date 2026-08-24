@@ -1,15 +1,15 @@
 backend:
   name: github
   repo: contactsarahvega-cpu/studio17-website
-  branch: main
-  base_url: https://studio17.co
+  branch: cms-eleventy
+  base_url: https://cms-eleventy--studio17co.netlify.app
   auth_endpoint: api/auth
 
 media_folder: "images"
 public_folder: "/images"
 
-site_url: https://studio17.co
-display_url: https://studio17.co
+site_url: https://cms-eleventy--studio17co.netlify.app
+display_url: https://cms-eleventy--studio17co.netlify.app
 
 collections:
 
