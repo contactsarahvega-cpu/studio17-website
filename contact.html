@@ -73,7 +73,7 @@
           </div>
         </div>
 
-        <form class="inquiry-form" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="inquiryForm">
+        <form class="inquiry-form" name="inquiry" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field" id="inquiryForm">
           <input type="hidden" name="form-name" value="inquiry">
           <p style="display:none;">
             <label>Don't fill this out if you're human: <input name="bot-field"></label>
@@ -203,12 +203,6 @@
             </div>
             <p class="form-note" style="margin-top:14px;font-size:13px;color:var(--muted-light);">Your info stays private. No spam, ever. Submitting takes you straight to the booking calendar.</p>
           </div>
-
-          <!-- DONE -->
-          <div class="inquiry-panel inquiry-done" data-panel="done">
-            <h2>Got it — taking you to the calendar.</h2>
-            <p>If nothing happens in a few seconds, <a href="https://calendar.app.google/27RxewvDMfBLUtfy7" target="_blank" style="color:var(--maroon);font-weight:600;">tap here to book your call</a>.</p>
-          </div>
         </form>
       </div>
 
@@ -259,7 +253,6 @@
   <script src="site.js"></script>
   <script>
     (function () {
-      var BOOKING_URL = 'https://calendar.app.google/27RxewvDMfBLUtfy7';
       var form = document.getElementById('inquiryForm');
       var panels = form.querySelectorAll('.inquiry-panel');
       var stepIndicators = document.querySelectorAll('.inquiry-step');
@@ -331,29 +324,14 @@
       });
 
       form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (!validatePanel(4)) return;
+        if (!validatePanel(4)) { e.preventDefault(); return; }
         var submitBtn = document.getElementById('inquirySubmitBtn');
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending…';
-
-        var data = new FormData(form);
-        fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(data).toString(),
-        })
-          .then(function (res) {
-            if (!res.ok) throw new Error('submit failed');
-            showPanel('done');
-            window.location.href = BOOKING_URL;
-          })
-          .catch(function () {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Book My Free Call';
-            var errorEl = document.getElementById('error4');
-            if (errorEl) errorEl.textContent = "Something went wrong — email us directly at info@17studio.co.";
-          });
+        // No preventDefault here: this is a real form submission. The browser
+        // POSTs natively to Netlify (action="thank-you.html"), which is what
+        // actually captures the submission -- no fetch/AJAX timing involved,
+        // so there's nothing for a browser's navigation/gesture policy to block.
       });
     })();
   </script>

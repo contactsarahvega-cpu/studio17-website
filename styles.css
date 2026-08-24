@@ -290,9 +290,6 @@ p{margin:0;}
 .inquiry-back{font-family:var(--font-body);font-weight:600;font-size:14px;color:var(--muted-light);background:none;border:none;cursor:pointer;padding:10px 4px;}
 .inquiry-back:hover{color:var(--ink-text);}
 .inquiry-error{font-size:13.5px;color:var(--maroon);margin-top:12px;min-height:18px;}
-.inquiry-done{text-align:center;padding:20px 0;}
-.inquiry-done h2{font-size:clamp(24px,3.2vw,32px);font-weight:800;color:var(--ink-text);}
-.inquiry-done p{margin-top:12px;font-size:15px;color:var(--muted-light);line-height:1.6;}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
 .contact-form{display:grid;gap:20px;}
 .form-field{display:grid;gap:8px;}
