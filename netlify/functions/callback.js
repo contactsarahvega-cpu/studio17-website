@@ -33,10 +33,14 @@ exports.handler = async function (event) {
 
   const payload = JSON.stringify({ token: tokenData.access_token, provider: "github" });
 
+  // Only ever hand the token back to the admin panel on this same address.
+  const origin = JSON.stringify(`https://${event.headers.host}`);
+
   const html = `<!doctype html><html><body>
 <script>
   (function () {
     function receiveMessage(e) {
+      if (e.origin !== ${origin}) return;
       window.opener.postMessage('authorization:github:success:${payload}', e.origin);
       window.removeEventListener('message', receiveMessage, false);
     }

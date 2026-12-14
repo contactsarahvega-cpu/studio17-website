@@ -14,3 +14,10 @@
   from = "/api/callback"
   to = "/.netlify/functions/callback"
   status = 200
+
+# The netlify.app address shows the same site. Send it to the main domain.
+[[redirects]]
+  from = "https://studio17co.netlify.app/*"
+  to = "https://17studio.co/:splat"
+  status = 301
+  force = true

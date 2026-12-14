@@ -15,10 +15,33 @@ navActive: "services"
           <h1 class="page-title" data-split>{{ services.hero.title }}</h1>
           <p class="page-sub">{{ services.hero.subtitle }}</p>
         </div>
-        <img src="images/monogram-dark.png" width="960" height="498" alt="" class="page-hero-mono" aria-hidden="true">
+        <img src="/images/monogram-dark.png" width="960" height="498" alt="" class="page-hero-mono" aria-hidden="true">
       </div>
     </div>
   </section>
+
+  {% for pillar in services.pillars %}
+  <section class="section-service-detail{% if pillar.onCharcoal %} on-charcoal{% endif %}" id="{{ pillar.id }}">
+    <div class="wrap">
+      <div class="service-detail-grid reveal">
+        <div class="service-detail-head">
+          <span class="service-detail-index">{{ pillar.index }}</span>
+          <h2>{{ pillar.heading }}</h2>
+          <p>{{ pillar.description }}</p>
+        </div>
+        <div class="service-offer-list" data-stagger="70">
+          {% for cap in pillar.capabilities %}
+          <div class="service-offer reveal">
+            <h3>{{ cap.title }}</h3>
+            <p>{{ cap.description }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <p class="service-how-runs reveal"><strong>How it runs:</strong> {{ pillar.howItRuns }}</p>
+    </div>
+  </section>
+  {% endfor %}
 
   <section class="section-process-detail">
     <div class="wrap">
@@ -44,43 +67,11 @@ navActive: "services"
     </div>
   </section>
 
-  {% for pillar in services.pillars %}
-  <section class="section-service-detail{% if pillar.onCharcoal %} on-charcoal{% endif %}" id="{{ pillar.id }}">
+  <section class="section-engage section-systems-short">
     <div class="wrap">
-      <div class="service-detail-grid reveal">
-        <div class="service-detail-head">
-          <span class="service-detail-index">{{ pillar.index }}</span>
-          <h2>{{ pillar.heading }}</h2>
-          <p>{{ pillar.description }}</p>
-        </div>
-        <div class="service-offer-list" data-stagger="70">
-          {% for cap in pillar.capabilities %}
-          <div class="service-offer reveal">
-            <h3>{{ cap.title }}</h3>
-            <p>{{ cap.description }}</p>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-    </div>
-  </section>
-  {% endfor %}
-
-  <section class="section-engage">
-    <div class="wrap">
-      <div class="reveal">
-        <p class="services-eyebrow">{{ services.waysToWork.eyebrow }}</p>
-        <div class="services-head">
-          <h2>{{ services.waysToWork.heading }}</h2>
-        </div>
-      </div>
-      <div class="engage-grid" data-stagger="90">
-        {% for opt in services.waysToWork.options %}
-        <div class="engage-card reveal">
-          <h3>{{ opt.title }}</h3>
-          <p>{{ opt.description }}</p>
-        </div>
-        {% endfor %}
+      <div class="services-head services-head--wide reveal">
+        <h2>{{ services.systems.heading }}</h2>
+        <p>{{ services.systems.body }}</p>
       </div>
     </div>
   </section>
@@ -105,6 +96,15 @@ navActive: "services"
           </div>
         </details>
         {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-cta section-cta--ruled">
+    <div class="wrap reveal">
+      <h2>{{ services.closingCta.heading }}</h2>
+      <div class="cta-buttons">
+        <a href="{{ services.closingCta.buttonHref }}" class="btn btn--solid">{{ services.closingCta.buttonLabel }}</a>
       </div>
     </div>
   </section>

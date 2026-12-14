@@ -1,15 +1,15 @@
 backend:
   name: github
   repo: contactsarahvega-cpu/studio17-website
-  branch: cms-eleventy
-  base_url: https://cms-eleventy--studio17co.netlify.app
+  branch: main
+  base_url: https://17studio.co
   auth_endpoint: api/auth
 
 media_folder: "images"
 public_folder: "/images"
 
-site_url: https://cms-eleventy--studio17co.netlify.app
-display_url: https://cms-eleventy--studio17co.netlify.app
+site_url: https://17studio.co
+display_url: https://17studio.co
 
 collections:
 
@@ -21,172 +21,35 @@ collections:
         label: "Home Page Content"
         file: "_data/home.json"
         fields:
-          - { label: "Search Engine Title", name: "seo", widget: object, fields: [
-              { label: "Title", name: "title", widget: string },
-              { label: "Description", name: "description", widget: text },
-            ] }
-          - label: "Hero"
-            name: hero
-            widget: object
-            fields:
-              - { label: "Headline", name: title, widget: string }
-              - { label: "Supporting copy", name: subtitle, widget: text }
-              - { label: "Primary button label", name: primaryCtaLabel, widget: string }
-              - { label: "Primary button link", name: primaryCtaHref, widget: string }
-              - { label: "Secondary button label", name: secondaryCtaLabel, widget: string }
-              - { label: "Secondary button link", name: secondaryCtaHref, widget: string }
-          - label: "Service ticker words"
-            name: ticker
-            widget: list
-            field: { label: "Word", name: word, widget: string }
-          - label: "Selected clients + partners"
-            name: clients
-            widget: list
-            summary: "{{fields.name}}"
-            fields:
-              - { label: "Name", name: name, widget: string }
-              - { label: "Logo", name: logo, widget: image }
-              - { label: "Logo width (px)", name: width, widget: hidden, default: 150 }
-              - { label: "Logo height (px)", name: height, widget: hidden, default: 150 }
-          - label: "Experience stats"
-            name: stats
-            widget: object
-            fields:
-              - { label: "Eyebrow label", name: eyebrow, widget: string }
-              - { label: "Heading", name: heading, widget: string }
-              - { label: "Supporting copy", name: subtitle, widget: text }
-              - label: "Stats"
-                name: items
-                widget: list
-                summary: "{{fields.label}}"
-                fields:
-                  - { label: "Number", name: count, widget: number }
-                  - { label: "Suffix", name: suffix, widget: string, default: "+" }
-                  - { label: "Label", name: label, widget: string }
-          - label: "Services preview"
-            name: servicesPreview
-            widget: object
-            fields:
-              - { label: "Eyebrow label", name: eyebrow, widget: string }
-              - { label: "Heading", name: heading, widget: string }
-              - { label: "Supporting copy", name: subtitle, widget: string }
-              - label: "Preview cards"
-                name: items
-                widget: list
-                summary: "{{fields.title}}"
-                fields:
-                  - { label: "Index label", name: index, widget: string }
-                  - { label: "Title", name: title, widget: string }
-              - { label: "Button label", name: ctaLabel, widget: string }
-              - { label: "Button link", name: ctaHref, widget: string }
-          - label: "How It Works"
-            name: howItWorks
-            widget: object
-            fields:
-              - { label: "Eyebrow label", name: eyebrow, widget: string }
-              - { label: "Heading", name: heading, widget: string }
-              - { label: "Supporting copy", name: subtitle, widget: text }
-              - label: "Steps"
-                name: steps
-                widget: list
-                summary: "{{fields.title}}"
-                fields:
-                  - { label: "Number", name: num, widget: number }
-                  - { label: "Label", name: label, widget: string }
-                  - { label: "Title", name: title, widget: string }
-                  - { label: "Description", name: description, widget: text }
-          - label: "Testimonial"
-            name: testimonial
-            widget: object
-            fields:
-              - { label: "Quote", name: quote, widget: text }
-              - { label: "Attribution", name: attribution, widget: string }
-          - label: "Closing CTA"
-            name: closingCta
-            widget: object
-            fields:
-              - { label: "Heading", name: heading, widget: string }
-              - { label: "Button label", name: buttonLabel, widget: string }
-              - { label: "Button link", name: buttonHref, widget: string }
+          - {"label": "Search engine title and description", "name": "seo", "widget": "object", "fields": [{"label": "Title", "name": "title", "widget": "string"}, {"label": "Description", "name": "description", "widget": "text"}]}
+          - {"label": "Top of page", "name": "hero", "widget": "object", "fields": [{"label": "Small label", "name": "eyebrow", "widget": "string"}, {"label": "Headline", "name": "title", "widget": "string"}, {"label": "Subheadline", "name": "subtitle", "widget": "text"}, {"label": "Body", "name": "body", "widget": "text"}, {"label": "Primary button label", "name": "primaryCtaLabel", "widget": "string"}, {"label": "Primary button link", "name": "primaryCtaHref", "widget": "string"}, {"label": "Secondary button label", "name": "secondaryCtaLabel", "widget": "string"}, {"label": "Secondary button link", "name": "secondaryCtaHref", "widget": "string"}]}
+          - {"label": "Scrolling words", "name": "ticker", "widget": "list", "field": {"label": "Words", "name": "item", "widget": "string"}}
+          - {"label": "Logo strip label", "name": "clientsEyebrow", "widget": "string"}
+          - {"label": "Logo strip", "name": "clients", "widget": "list", "fields": [{"label": "Name", "name": "name", "widget": "string"}, {"label": "Logo", "name": "logo", "widget": "image"}, {"label": "width", "name": "width", "widget": "hidden", "default": 150}, {"label": "height", "name": "height", "widget": "hidden", "default": 150}], "summary": "{{fields.name}}"}
+          - {"label": "Who we work with", "name": "whoWeWorkWith", "widget": "object", "fields": [{"label": "Small label above heading", "name": "eyebrow", "widget": "string"}, {"label": "Heading", "name": "heading", "widget": "string"}, {"label": "Subheadline", "name": "subtitle", "widget": "text"}, {"label": "Cards", "name": "cards", "widget": "list", "fields": [{"label": "Title", "name": "title", "widget": "string"}, {"label": "Description", "name": "description", "widget": "text"}], "summary": "{{fields.title}}"}, {"label": "Closing line", "name": "closingLine", "widget": "string"}]}
+          - {"label": "Experience numbers", "name": "stats", "widget": "object", "fields": [{"label": "Small label above heading", "name": "eyebrow", "widget": "string"}, {"label": "Heading", "name": "heading", "widget": "string"}, {"label": "Supporting copy", "name": "subtitle", "widget": "text"}, {"label": "Stats", "name": "items", "widget": "list", "fields": [{"label": "Number", "name": "count", "widget": "number"}, {"label": "Suffix", "name": "suffix", "widget": "string", "default": "+"}, {"label": "Label", "name": "label", "widget": "string"}], "summary": "{{fields.label}}"}]}
+          - {"label": "Three engagements", "name": "engagements", "widget": "object", "fields": [{"label": "Small label above heading", "name": "eyebrow", "widget": "string"}, {"label": "Heading", "name": "heading", "widget": "string"}, {"label": "Subheadline", "name": "subtitle", "widget": "text"}, {"label": "Cards", "name": "items", "widget": "list", "fields": [{"label": "Label", "name": "index", "widget": "string"}, {"label": "Title", "name": "title", "widget": "string"}, {"label": "Description", "name": "description", "widget": "text"}], "summary": "{{fields.title}}"}, {"label": "Link label", "name": "ctaLabel", "widget": "string"}, {"label": "Link address", "name": "ctaHref", "widget": "string"}]}
+          - {"label": "The Studio 17 Network", "name": "network", "widget": "object", "fields": [{"label": "Small label above heading", "name": "eyebrow", "widget": "string"}, {"label": "Heading", "name": "heading", "widget": "string"}, {"label": "Body", "name": "body", "widget": "text"}, {"label": "Points", "name": "points", "widget": "list", "fields": [{"label": "Title", "name": "title", "widget": "string"}, {"label": "Description", "name": "description", "widget": "text"}], "summary": "{{fields.title}}"}, {"label": "Line underneath", "name": "closingLine", "widget": "string"}]}
+          - {"label": "How it works", "name": "howItWorks", "widget": "object", "fields": [{"label": "Small label above heading", "name": "eyebrow", "widget": "string"}, {"label": "Heading", "name": "heading", "widget": "string"}, {"label": "Supporting copy", "name": "subtitle", "widget": "text"}, {"label": "Steps", "name": "steps", "widget": "list", "fields": [{"label": "Number", "name": "num", "widget": "number"}, {"label": "Label", "name": "label", "widget": "string"}, {"label": "Title", "name": "title", "widget": "string"}, {"label": "Description", "name": "description", "widget": "text"}], "summary": "{{fields.title}}"}]}
+          - {"label": "Systems over dependency", "name": "systems", "widget": "object", "fields": [{"label": "Small label above heading", "name": "eyebrow", "widget": "string"}, {"label": "Heading", "name": "heading", "widget": "string"}, {"label": "Body", "name": "body", "widget": "text"}, {"label": "Points", "name": "points", "widget": "list", "fields": [{"label": "Title", "name": "title", "widget": "string"}, {"label": "Description", "name": "description", "widget": "text"}], "summary": "{{fields.title}}"}]}
+          - {"label": "Testimonial", "name": "testimonial", "widget": "object", "fields": [{"label": "Quote", "name": "quote", "widget": "text"}, {"label": "Attribution", "name": "attribution", "widget": "string"}]}
+          - {"label": "Closing call to action", "name": "closingCta", "widget": "object", "fields": [{"label": "Heading", "name": "heading", "widget": "string"}, {"label": "Button label", "name": "buttonLabel", "widget": "string"}, {"label": "Button link", "name": "buttonHref", "widget": "string"}]}
 
   # ---------------------------------------------------------------
   - name: "services"
-    label: "Services Page"
+    label: "Expertise Page"
     files:
       - name: "services"
-        label: "Services Page Content"
+        label: "Expertise Page Content"
         file: "_data/services.json"
         fields:
-          - { label: "Search Engine Title", name: "seo", widget: object, fields: [
-              { label: "Title", name: "title", widget: string },
-              { label: "Description", name: "description", widget: text },
-            ] }
-          - label: "Hero"
-            name: hero
-            widget: object
-            fields:
-              - { label: "Eyebrow label", name: eyebrow, widget: string }
-              - { label: "Headline", name: title, widget: string }
-              - { label: "Supporting copy", name: subtitle, widget: text }
-          - label: "How It Works"
-            name: howItWorks
-            widget: object
-            fields:
-              - { label: "Eyebrow label", name: eyebrow, widget: string }
-              - { label: "Heading", name: heading, widget: string }
-              - { label: "Supporting copy", name: subtitle, widget: text }
-              - label: "Steps"
-                name: steps
-                widget: list
-                summary: "{{fields.title}}"
-                fields:
-                  - { label: "Number", name: num, widget: number }
-                  - { label: "Label", name: label, widget: string }
-                  - { label: "Title", name: title, widget: string }
-                  - { label: "Description", name: description, widget: text }
-          - label: "Strategy / Creative / Systems"
-            name: pillars
-            widget: list
-            summary: "{{fields.heading}}"
-            fields:
-              - { label: "URL id (do not change)", name: id, widget: hidden }
-              - { label: "Dark background", name: onCharcoal, widget: hidden }
-              - { label: "Index label", name: index, widget: string }
-              - { label: "Heading", name: heading, widget: string }
-              - { label: "Description", name: description, widget: text }
-              - label: "Capabilities"
-                name: capabilities
-                widget: list
-                summary: "{{fields.title}}"
-                fields:
-                  - { label: "Title", name: title, widget: string }
-                  - { label: "Description", name: description, widget: text }
-          - label: "Ways to Work Together"
-            name: waysToWork
-            widget: object
-            fields:
-              - { label: "Eyebrow label", name: eyebrow, widget: string }
-              - { label: "Heading", name: heading, widget: string }
-              - label: "Options"
-                name: options
-                widget: list
-                summary: "{{fields.title}}"
-                fields:
-                  - { label: "Title", name: title, widget: string }
-                  - { label: "Description", name: description, widget: text }
-          - label: "FAQ"
-            name: faq
-            widget: object
-            fields:
-              - { label: "Eyebrow label", name: eyebrow, widget: string }
-              - { label: "Heading", name: heading, widget: string }
-              - label: "Questions"
-                name: items
-                widget: list
-                summary: "{{fields.question}}"
-                fields:
-                  - { label: "Question", name: question, widget: string }
-                  - { label: "Answer", name: answer, widget: text }
+          - {"label": "Search engine title and description", "name": "seo", "widget": "object", "fields": [{"label": "Title", "name": "title", "widget": "string"}, {"label": "Description", "name": "description", "widget": "text"}]}
+          - {"label": "Top of page", "name": "hero", "widget": "object", "fields": [{"label": "Small label", "name": "eyebrow", "widget": "string"}, {"label": "Headline", "name": "title", "widget": "string"}, {"label": "Body", "name": "subtitle", "widget": "text"}]}
+          - {"label": "Three engagements", "name": "pillars", "widget": "list", "fields": [{"label": "id", "name": "id", "widget": "hidden"}, {"label": "onCharcoal", "name": "onCharcoal", "widget": "hidden"}, {"label": "Label", "name": "index", "widget": "string"}, {"label": "Headline", "name": "heading", "widget": "string"}, {"label": "Introduction", "name": "description", "widget": "text"}, {"label": "Items", "name": "capabilities", "widget": "list", "fields": [{"label": "Title", "name": "title", "widget": "string"}, {"label": "Description", "name": "description", "widget": "text"}], "summary": "{{fields.title}}"}, {"label": "How it runs", "name": "howItRuns", "widget": "text"}], "summary": "{{fields.index}}"}
+          - {"label": "How it works", "name": "howItWorks", "widget": "object", "fields": [{"label": "Small label above heading", "name": "eyebrow", "widget": "string"}, {"label": "Heading", "name": "heading", "widget": "string"}, {"label": "Supporting copy", "name": "subtitle", "widget": "text"}, {"label": "Steps", "name": "steps", "widget": "list", "fields": [{"label": "Number", "name": "num", "widget": "number"}, {"label": "Label", "name": "label", "widget": "string"}, {"label": "Title", "name": "title", "widget": "string"}, {"label": "Description", "name": "description", "widget": "text"}], "summary": "{{fields.title}}"}]}
+          - {"label": "Systems over dependency", "name": "systems", "widget": "object", "fields": [{"label": "Heading", "name": "heading", "widget": "string"}, {"label": "Body", "name": "body", "widget": "text"}]}
+          - {"label": "FAQ", "name": "faq", "widget": "object", "fields": [{"label": "Small label above heading", "name": "eyebrow", "widget": "string"}, {"label": "Heading", "name": "heading", "widget": "string"}, {"label": "Questions", "name": "items", "widget": "list", "fields": [{"label": "Question", "name": "question", "widget": "string"}, {"label": "Answer", "name": "answer", "widget": "text"}], "summary": "{{fields.question}}"}]}
+          - {"label": "Closing call to action", "name": "closingCta", "widget": "object", "fields": [{"label": "Heading", "name": "heading", "widget": "string"}, {"label": "Button label", "name": "buttonLabel", "widget": "string"}, {"label": "Button link", "name": "buttonHref", "widget": "string"}]}
 
   # ---------------------------------------------------------------
   - name: "experience"
@@ -196,71 +59,13 @@ collections:
         label: "Experience Page Content"
         file: "_data/experience.json"
         fields:
-          - { label: "Search Engine Title", name: "seo", widget: object, fields: [
-              { label: "Title", name: "title", widget: string },
-              { label: "Description", name: "description", widget: text },
-            ] }
-          - label: "Hero"
-            name: hero
-            widget: object
-            fields:
-              - { label: "Eyebrow label", name: eyebrow, widget: string }
-              - { label: "Headline", name: title, widget: string }
-              - { label: "Supporting copy", name: subtitle, widget: text }
-          - label: "Stats"
-            name: stats
-            widget: list
-            summary: "{{fields.label}}"
-            fields:
-              - { label: "Number", name: count, widget: number }
-              - { label: "Suffix", name: suffix, widget: string, default: "+" }
-              - { label: "Label", name: label, widget: string }
-          - label: "Where That Experience Shows Up"
-            name: showsUp
-            widget: object
-            fields:
-              - { label: "Eyebrow label", name: eyebrow, widget: string }
-              - { label: "Heading", name: heading, widget: string }
-              - { label: "Supporting copy", name: subtitle, widget: string }
-              - label: "Strategy / Creative / Systems"
-                name: pillars
-                widget: list
-                summary: "{{fields.title}}"
-                fields:
-                  - { label: "Title", name: title, widget: string }
-                  - { label: "Description", name: description, widget: text }
-          - label: "Industries"
-            name: industries
-            widget: object
-            fields:
-              - { label: "Eyebrow label", name: eyebrow, widget: string }
-              - { label: "Heading", name: heading, widget: string }
-              - label: "Industries"
-                name: items
-                widget: list
-                field: { label: "Industry", name: industry, widget: string }
-          - label: "Selected Clients + Partners"
-            name: clients
-            widget: object
-            fields:
-              - { label: "Eyebrow label", name: eyebrow, widget: string }
-              - label: "Clients"
-                name: items
-                widget: list
-                summary: "{{fields.name}}"
-                fields:
-                  - { label: "Name", name: name, widget: string }
-                  - { label: "Logo", name: logo, widget: image }
-                  - { label: "Logo width (px)", name: width, widget: hidden, default: 150 }
-                  - { label: "Logo height (px)", name: height, widget: hidden, default: 150 }
-                  - { label: "Tag / category", name: tag, widget: string }
-          - label: "Closing CTA"
-            name: closingCta
-            widget: object
-            fields:
-              - { label: "Heading", name: heading, widget: string }
-              - { label: "Button label", name: buttonLabel, widget: string }
-              - { label: "Button link", name: buttonHref, widget: string }
+          - {"label": "Search engine title and description", "name": "seo", "widget": "object", "fields": [{"label": "Title", "name": "title", "widget": "string"}, {"label": "Description", "name": "description", "widget": "text"}]}
+          - {"label": "Top of page", "name": "hero", "widget": "object", "fields": [{"label": "Small label", "name": "eyebrow", "widget": "string"}, {"label": "Headline", "name": "title", "widget": "string"}, {"label": "Body", "name": "subtitle", "widget": "text"}]}
+          - {"label": "Stats", "name": "stats", "widget": "list", "fields": [{"label": "Number", "name": "count", "widget": "number"}, {"label": "Suffix", "name": "suffix", "widget": "string", "default": "+"}, {"label": "Label", "name": "label", "widget": "string"}], "summary": "{{fields.label}}"}
+          - {"label": "Problems we solve", "name": "showsUp", "widget": "object", "fields": [{"label": "Small label above heading", "name": "eyebrow", "widget": "string"}, {"label": "Heading", "name": "heading", "widget": "string"}, {"label": "Subheadline", "name": "subtitle", "widget": "text"}, {"label": "Problems", "name": "problems", "widget": "list", "fields": [{"label": "Title", "name": "title", "widget": "string"}, {"label": "Description", "name": "description", "widget": "text"}], "summary": "{{fields.title}}"}, {"label": "Past work line (past experience only)", "name": "supportingLine", "widget": "text"}]}
+          - {"label": "Industries", "name": "industries", "widget": "object", "fields": [{"label": "Small label above heading", "name": "eyebrow", "widget": "string"}, {"label": "Heading", "name": "heading", "widget": "string"}, {"label": "Subheadline", "name": "subtitle", "widget": "text"}, {"label": "Focus group label", "name": "focusLabel", "widget": "string"}, {"label": "Where we are focused", "name": "focus", "widget": "list", "field": {"label": "Industry", "name": "item", "widget": "string"}}, {"label": "Experience group label", "name": "experienceLabel", "widget": "string"}, {"label": "Experience categories", "name": "categories", "widget": "list", "fields": [{"label": "Category", "name": "name", "widget": "string"}, {"label": "Industries", "name": "industries", "widget": "list", "field": {"label": "Industry", "name": "item", "widget": "string"}}], "summary": "{{fields.name}}"}]}
+          - {"label": "Clients, partners and ventures", "name": "clients", "widget": "object", "fields": [{"label": "Small label", "name": "eyebrow", "widget": "string"}, {"label": "Cards", "name": "items", "widget": "list", "fields": [{"label": "Name", "name": "name", "widget": "string"}, {"label": "Logo", "name": "logo", "widget": "image"}, {"label": "width", "name": "width", "widget": "hidden", "default": 150}, {"label": "height", "name": "height", "widget": "hidden", "default": 150}, {"label": "Category label", "name": "tag", "widget": "string"}], "summary": "{{fields.name}}"}]}
+          - {"label": "Closing call to action", "name": "closingCta", "widget": "object", "fields": [{"label": "Heading", "name": "heading", "widget": "string"}, {"label": "Button label", "name": "buttonLabel", "widget": "string"}, {"label": "Button link", "name": "buttonHref", "widget": "string"}]}
 
   # ---------------------------------------------------------------
   - name: "case-studies"
@@ -278,7 +83,7 @@ collections:
         name: tags
         widget: select
         multiple: true
-        options: ["Strategy", "Creative", "Systems"]
+        options: ["Strategic Advisory", "Fractional Marketing Leadership", "Expert-Led Execution"]
       - { label: "Problem / challenge", name: problem, widget: text }
       - { label: "What we built", name: whatWeBuilt, widget: text }
       - { label: "Outcome / results", name: outcome, widget: text }
@@ -304,7 +109,8 @@ collections:
           - { label: "LinkedIn URL", name: linkedinUrl, widget: string }
           - { label: "Booking URL (Google Calendar link)", name: bookingUrl, widget: string }
           - { label: "Footer tagline", name: footerTagline, widget: string }
-          - { label: "Footer note", name: footerNote, widget: string }
+          - { label: "Footer line 1", name: footerNote, widget: string }
+          - { label: "Footer line 2 (location)", name: footerLocation, widget: string }
           - { label: "Copyright line", name: copyrightLine, widget: string }
           - { label: "Social share image", name: ogImage, widget: image }
           - { label: "Social share image width (px)", name: ogImageWidth, widget: hidden, default: "1729" }

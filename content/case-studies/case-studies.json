@@ -1,4 +1,9 @@
 {
   "layout": "case-study.njk",
-  "permalink": "experience/{{ page.fileSlug }}.html"
+  "permalink": "experience/{{ page.fileSlug }}.html",
+  "eleventyComputed": {
+    "metaTitle": "{{ title }} | Studio 17",
+    "description": "{{ outcome }}",
+    "canonical": "experience/{{ page.fileSlug }}"
+  }
 }

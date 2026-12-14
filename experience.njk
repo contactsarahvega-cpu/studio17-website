@@ -15,7 +15,7 @@ navActive: "experience"
           <h1 class="page-title" data-split>{{ experience.hero.title }}</h1>
           <p class="page-sub">{{ experience.hero.subtitle }}</p>
         </div>
-        <img src="images/monogram-dark.png" width="960" height="498" alt="" class="page-hero-mono" aria-hidden="true">
+        <img src="/images/monogram-dark.png" width="960" height="498" alt="" class="page-hero-mono" aria-hidden="true">
       </div>
     </div>
   </section>
@@ -42,14 +42,15 @@ navActive: "experience"
           <p>{{ experience.showsUp.subtitle }}</p>
         </div>
       </div>
-      <div class="service-offer-list service-offer-list--cols3" data-stagger="90">
-        {% for p in experience.showsUp.pillars %}
+      <div class="service-offer-list service-offer-list--cols2" data-stagger="90">
+        {% for p in experience.showsUp.problems %}
         <div class="service-offer reveal">
           <h3>{{ p.title }}</h3>
           <p>{{ p.description }}</p>
         </div>
         {% endfor %}
       </div>
+      <p class="shows-up-note reveal">{{ experience.showsUp.supportingLine }}</p>
     </div>
   </section>
 
@@ -57,13 +58,31 @@ navActive: "experience"
     <div class="wrap">
       <div class="reveal">
         <p class="services-eyebrow">{{ experience.industries.eyebrow }}</p>
-        <div class="services-head">
+        <div class="services-head services-head--wide">
           <h2>{{ experience.industries.heading }}</h2>
+          <p>{{ experience.industries.subtitle }}</p>
         </div>
       </div>
-      <div class="industries-list reveal">
-        {% for ind in experience.industries.items %}<span class="industry-pill">{{ ind }}</span>
-        {% endfor %}
+      <div class="industry-focus reveal">
+        <h3 class="industry-group-label">{{ experience.industries.focusLabel }}</h3>
+        <div class="industries-list industries-list--focus">
+          {% for ind in experience.industries.focus %}<span class="industry-pill industry-pill--focus">{{ ind }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="industry-experience reveal">
+        <h3 class="industry-group-label">{{ experience.industries.experienceLabel }}</h3>
+        <div class="industry-categories">
+          {% for cat in experience.industries.categories %}
+          <div class="industry-category">
+            <h4>{{ cat.name }}</h4>
+            <div class="industries-list">
+              {% for ind in cat.industries %}<span class="industry-pill industry-pill--small">{{ ind }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
       </div>
     </div>
   </section>

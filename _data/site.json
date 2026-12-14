@@ -1,18 +1,31 @@
 {
-  "baseUrl": "https://studio17.co",
+  "baseUrl": "https://17studio.co",
   "email": "info@17studio.co",
   "instagramUrl": "https://www.instagram.com/thestudio17co/",
   "linkedinUrl": "https://www.linkedin.com/company/thestudio17co/",
   "bookingUrl": "https://calendar.app.google/27RxewvDMfBLUtfy7",
   "footerTagline": "We build what's missing.",
-  "footerNote": "Work directly with Sarah · Month to month · No contracts · Nationwide",
+  "footerNote": "Independent consultancy · Founder-led strategy · Expert-led execution",
   "copyrightLine": "© 2026 Studio 17",
   "ogImage": "/images/og-image.jpg",
   "ogImageWidth": "1729",
   "ogImageHeight": "910",
   "navLinks": [
-    { "id": "home", "label": "Home", "href": "index.html" },
-    { "id": "services", "label": "Services", "href": "services.html" },
-    { "id": "experience", "label": "Experience", "href": "experience.html" }
-  ]
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "id": "services",
+      "label": "Expertise",
+      "href": "/services"
+    },
+    {
+      "id": "experience",
+      "label": "Experience",
+      "href": "/experience"
+    }
+  ],
+  "footerLocation": "Based in South Florida · Working with businesses nationwide"
 }

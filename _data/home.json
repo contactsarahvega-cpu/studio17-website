@@ -1,64 +1,212 @@
 {
   "seo": {
-    "title": "Studio 17 — We build what's missing.",
-    "description": "Studio 17 is a strategy, creative, and systems studio. Bring us the problem — we'll figure out what needs to happen next, then build the right solution."
+    "title": "Studio 17 | Independent Marketing Consultancy",
+    "description": "Strategic advisory, fractional marketing leadership and expert-led execution for established businesses. Founder-led, based in South Florida, working nationwide."
   },
   "hero": {
+    "eyebrow": "INDEPENDENT MARKETING CONSULTANCY",
     "title": "We build what's missing.",
-    "subtitle": "Bring us the problem. We'll figure out the strategy, creative, systems, or team it takes to solve it.",
+    "subtitle": "Strategic direction. The right specialists. One person accountable for the whole thing.",
+    "body": "We help established businesses figure out what their marketing actually needs, then bring in the expertise to build it. Strategy first, execution by the right people.",
     "primaryCtaLabel": "Start a Conversation",
-    "primaryCtaHref": "contact.html",
-    "secondaryCtaLabel": "See Our Experience",
-    "secondaryCtaHref": "experience.html"
+    "primaryCtaHref": "/contact",
+    "secondaryCtaLabel": "See How We Work",
+    "secondaryCtaHref": "/services"
   },
-  "ticker": ["STRATEGY", "BRAND", "CREATIVE", "CONTENT", "SYSTEMS", "GROWTH"],
-  "clients": [
-    { "name": "PNF Accountants & Advisors", "logo": "images/client-pnf.png", "width": 561, "height": 150 },
-    { "name": "BNI", "logo": "images/client-bni.png", "width": 263, "height": 150 },
-    { "name": "Plina", "logo": "images/client-plina.webp", "width": 90, "height": 48 },
-    { "name": "Fundación Hospital Pediátrico", "logo": "images/client-fundacion.png", "width": 662, "height": 165 },
-    { "name": "Speechify", "logo": "images/speechify-logo-v2.svg", "width": 130, "height": 23 },
-    { "name": "The Airport Curator", "logo": "images/client-airportcurator.png", "width": 337, "height": 150 }
+  "ticker": [
+    "STRATEGIC ADVISORY",
+    "MARKETING LEADERSHIP",
+    "EXPERT-LED EXECUTION",
+    "PRIVATE PRACTICES",
+    "LAW FIRMS",
+    "PROFESSIONAL SERVICES"
   ],
+  "clientsEyebrow": "SELECTED CLIENTS, PARTNERS + VENTURES",
+  "clients": [
+    {
+      "name": "PNF Accountants & Advisors",
+      "logo": "images/client-pnf.png",
+      "width": 561,
+      "height": 150
+    },
+    {
+      "name": "BNI",
+      "logo": "images/client-bni.png",
+      "width": 263,
+      "height": 150
+    },
+    {
+      "name": "Plina",
+      "logo": "images/client-plina.webp",
+      "width": 90,
+      "height": 48
+    },
+    {
+      "name": "Fundación Hospital Pediátrico",
+      "logo": "images/client-fundacion.png",
+      "width": 662,
+      "height": 165
+    },
+    {
+      "name": "Speechify",
+      "logo": "images/speechify-logo-v2.svg",
+      "width": 130,
+      "height": 23
+    },
+    {
+      "name": "The Airport Curator",
+      "logo": "images/client-airportcurator.png",
+      "width": 337,
+      "height": 150
+    }
+  ],
+  "whoWeWorkWith": {
+    "eyebrow": "WHO WE WORK WITH",
+    "heading": "You're the expert in your business. Marketing shouldn't be your second job.",
+    "subtitle": "For established businesses that need senior marketing direction without building a whole department.",
+    "cards": [
+      {
+        "title": "Private practices",
+        "description": "Medical, PT, wellness and specialty clinics. More of the right patients, and a reputation that matches the care you give."
+      },
+      {
+        "title": "Law firms",
+        "description": "Boutique and family firms. Stand out in a referral-driven market and turn visibility into qualified consults."
+      },
+      {
+        "title": "Professional services",
+        "description": "Accountants, advisors and consultants. Build a pipeline that doesn't depend on word of mouth alone."
+      },
+      {
+        "title": "Founder-led businesses",
+        "description": "The founder is still the marketing department. We take that off your plate without losing what makes the business yours."
+      }
+    ],
+    "closingLine": "Different industries. Same problem: nobody owns the marketing."
+  },
   "stats": {
     "eyebrow": "EXPERIENCE",
     "heading": "Built on real experience.",
-    "subtitle": "5+ years, 20+ brands and businesses, and 10+ industries — the experience behind Studio 17.",
+    "subtitle": "5+ years, 20+ brands and businesses, 10+ industries. That's the experience behind Studio 17.",
     "items": [
-      { "count": 5, "suffix": "+", "label": "years building" },
-      { "count": 20, "suffix": "+", "label": "brands + businesses" },
-      { "count": 10, "suffix": "+", "label": "industries" }
+      {
+        "count": 5,
+        "suffix": "+",
+        "label": "years building"
+      },
+      {
+        "count": 20,
+        "suffix": "+",
+        "label": "brands + businesses"
+      },
+      {
+        "count": 10,
+        "suffix": "+",
+        "label": "industries"
+      }
     ]
   },
-  "servicesPreview": {
-    "eyebrow": "SERVICES",
-    "heading": "Strategy. Creative. Systems.",
-    "subtitle": "Different problems need different answers.",
+  "engagements": {
+    "eyebrow": "EXPERTISE",
+    "heading": "Three ways to work with us.",
+    "subtitle": "Most clients start with Advisory. Some stay for Leadership. Execution plugs in whenever the plan needs hands.",
     "items": [
-      { "index": "01 / STRATEGY", "title": "Figure out what needs to happen." },
-      { "index": "02 / CREATIVE", "title": "Make the idea tangible." },
-      { "index": "03 / SYSTEMS", "title": "Build what makes it work." }
+      {
+        "index": "01 / ADVISORY",
+        "title": "Strategic Advisory",
+        "description": "A sharp outside read on the decisions shaping your business."
+      },
+      {
+        "index": "02 / LEADERSHIP",
+        "title": "Fractional Marketing Leadership",
+        "description": "Ongoing marketing direction, without hiring a full-time executive."
+      },
+      {
+        "index": "03 / EXECUTION",
+        "title": "Expert-Led Execution",
+        "description": "The right specialists on the work, managed under one strategy."
+      }
     ],
-    "ctaLabel": "See All Services",
-    "ctaHref": "services.html"
+    "ctaLabel": "See how each one works",
+    "ctaHref": "/services"
+  },
+  "network": {
+    "eyebrow": "THE STUDIO 17 NETWORK",
+    "heading": "One strategic lead. The right specialists behind it.",
+    "body": "Not every business needs the same team. We bring in independent specialists based on the problem, not a fixed service menu. You get one point of contact, one strategy, and people who are genuinely good at the specific thing you need.",
+    "points": [
+      {
+        "title": "Vetted",
+        "description": "We only bring in people we've worked with and trust."
+      },
+      {
+        "title": "Managed",
+        "description": "Studio 17 sets the direction and owns the quality."
+      },
+      {
+        "title": "Right-sized",
+        "description": "You pay for the expertise the work needs. Nothing padded."
+      }
+    ],
+    "closingLine": "Founder-led strategy. Expert-led execution."
   },
   "howItWorks": {
     "eyebrow": "HOW IT WORKS",
     "heading": "Simple by design.",
     "subtitle": "No onboarding decks. No junior account managers. Just a direct conversation about what your business actually needs.",
     "steps": [
-      { "num": 1, "label": "UNDERSTAND", "title": "We learn the business.", "description": "Where you are, where you're going, what's working and what keeps getting in the way." },
-      { "num": 2, "label": "DIAGNOSE", "title": "We find what's missing.", "description": "Not just the obvious symptom. We look for the actual gap between the problem and the goal." },
-      { "num": 3, "label": "BUILD", "title": "We build the right solution.", "description": "Strategy, creative, systems or specialized support — shaped around the problem, not a predetermined package." }
+      {
+        "num": 1,
+        "label": "UNDERSTAND",
+        "title": "We learn the business.",
+        "description": "Where you are, where you're going, what's working and what keeps getting in the way."
+      },
+      {
+        "num": 2,
+        "label": "DIAGNOSE",
+        "title": "We find what's missing.",
+        "description": "Not just the obvious symptom. We look for the actual gap between the problem and the goal."
+      },
+      {
+        "num": 3,
+        "label": "BUILD",
+        "title": "We build the right solution.",
+        "description": "The strategy, the systems, and the right specialists to carry it out. Shaped around the problem, not a predetermined package."
+      },
+      {
+        "num": 4,
+        "label": "EVOLVE",
+        "title": "We stay on it.",
+        "description": "We evaluate what's working, refine our approach and adapt as your business grows."
+      }
+    ]
+  },
+  "systems": {
+    "eyebrow": "HOW WE WORK WITH YOU",
+    "heading": "Systems over dependency.",
+    "body": "Everything we build belongs to your business: the roadmap, the accounts, the documentation, the systems. Our clients stay because they value our judgment, not because they can't run without us.",
+    "points": [
+      {
+        "title": "You own it",
+        "description": "Your accounts, assets and strategy stay in your name."
+      },
+      {
+        "title": "Your team knows it",
+        "description": "We train whoever runs point, so nothing lives only in our heads."
+      },
+      {
+        "title": "We steer it",
+        "description": "Studio 17 brings the direction, the specialists and the oversight."
+      }
     ]
   },
   "testimonial": {
     "quote": "Working with Studio 17 brought clarity to areas of my business I didn't even realize were holding me back. I finally had a clear direction to move forward.",
-    "attribution": "Bryce — Founder"
+    "attribution": "Bryce, Founder"
   },
   "closingCta": {
-    "heading": "Not sure what you need? Let's start there.",
+    "heading": "Not sure what you need? That's what the first conversation is for.",
     "buttonLabel": "Start a Conversation",
-    "buttonHref": "contact.html"
+    "buttonHref": "/contact"
   }
 }

@@ -1,82 +1,173 @@
 {
   "seo": {
-    "title": "Strategy, Creative & Systems — Studio 17",
-    "description": "What Studio 17 builds — Strategy, Creative, and Systems — plus how we work: Understand, Diagnose, Build, and the ways to work together."
+    "title": "Advisory, Leadership and Execution | Studio 17",
+    "description": "Three ways to work with Studio 17: strategic advisory, fractional marketing leadership, and expert-led execution managed under one strategy."
   },
   "hero": {
-    "eyebrow": "SERVICES",
-    "title": "Strategy. Creative. Systems.",
-    "subtitle": "Not a menu of packages — a set of tools we reach for depending on what the problem actually needs. Most engagements pull from more than one."
+    "eyebrow": "EXPERTISE",
+    "title": "The right support for where your business is going.",
+    "subtitle": "Three engagements, not a menu of deliverables. Most clients start with Advisory. Some stay for Leadership. Execution plugs in whenever the plan needs hands."
   },
+  "pillars": [
+    {
+      "id": "advisory",
+      "onCharcoal": false,
+      "index": "01 / STRATEGIC ADVISORY",
+      "heading": "A sharp outside read before you spend.",
+      "description": "For owners facing a big call (a new service, a rebrand, a hire, a budget shift) who want an outside perspective before they commit money to it.",
+      "capabilities": [
+        {
+          "title": "Business and marketing assessment",
+          "description": "Where the business actually stands, and what's really in the way of where it wants to go."
+        },
+        {
+          "title": "Positioning and messaging",
+          "description": "How you talk about the business, who it's for, and why it wins against the alternative."
+        },
+        {
+          "title": "Market and customer research",
+          "description": "Understanding the people you're actually selling to, not the ones you assume you are."
+        },
+        {
+          "title": "Growth roadmaps",
+          "description": "A sequenced plan: what to do first, what to hold off on, and why."
+        },
+        {
+          "title": "Strategy sessions",
+          "description": "A second opinion on the decisions in front of you, from someone with no stake in selling you more."
+        }
+      ],
+      "howItRuns": "A scoped engagement with a defined start and end, delivered and presented live."
+    },
+    {
+      "id": "leadership",
+      "onCharcoal": true,
+      "index": "02 / FRACTIONAL MARKETING LEADERSHIP",
+      "heading": "Someone senior owning your marketing.",
+      "description": "For businesses where nobody senior owns marketing, or where vendors and staff are busy but nobody is steering.",
+      "capabilities": [
+        {
+          "title": "Marketing strategy and planning",
+          "description": "A clear plan tied to what the business is trying to do this year."
+        },
+        {
+          "title": "Priorities and performance reviews",
+          "description": "Regular check-ins on what's working, what isn't, and what changes next."
+        },
+        {
+          "title": "Budget oversight",
+          "description": "Making sure marketing spend goes where it actually moves the business."
+        },
+        {
+          "title": "Vendor and specialist management",
+          "description": "One person coordinating everyone working on your marketing."
+        },
+        {
+          "title": "Creative direction",
+          "description": "An outside eye on everything you ship, so it looks and sounds like one business."
+        },
+        {
+          "title": "Training your team",
+          "description": "Whoever runs point internally learns the systems, so the knowledge stays with you."
+        }
+      ],
+      "howItRuns": "An ongoing engagement with reviews at 30, 60 and 90 days. You own every system we build."
+    },
+    {
+      "id": "execution",
+      "onCharcoal": false,
+      "index": "03 / EXPERT-LED EXECUTION",
+      "heading": "The work, done by the right people.",
+      "description": "For when the plan is clear and the work needs doing well. We bring in specialists from the Studio 17 Network and manage them under one strategy.",
+      "capabilities": [
+        {
+          "title": "Brand identity and design",
+          "description": "Logo, visual system, and the guidelines that keep it consistent as the business grows."
+        },
+        {
+          "title": "Websites",
+          "description": "Sites built to load fast, hold up on mobile, and say the right thing to the right visitor."
+        },
+        {
+          "title": "Content production",
+          "description": "Photo, video and social content built around what you're actually trying to move."
+        },
+        {
+          "title": "Messaging and copy",
+          "description": "The words across your site, deck and sales materials, sharpened and made consistent."
+        },
+        {
+          "title": "Systems, CRM and automation",
+          "description": "Workflows and tools set up around how your business actually runs."
+        },
+        {
+          "title": "Reporting",
+          "description": "A clear view of what's happening, without digging for it."
+        }
+      ],
+      "howItRuns": "Scoped projects or an ongoing scope, staffed from the Studio 17 Network and managed by us."
+    }
+  ],
   "howItWorks": {
     "eyebrow": "HOW IT WORKS",
     "heading": "Here's how we figure out which one you need.",
     "subtitle": "No onboarding decks. No junior account managers. Just a direct conversation about what your business actually needs.",
     "steps": [
-      { "num": 1, "label": "UNDERSTAND", "title": "We learn the business.", "description": "Before we suggest anything, we get into the details — where you are, where you're trying to go, what's working, and what keeps getting in the way." },
-      { "num": 2, "label": "DIAGNOSE", "title": "We find what's missing.", "description": "Not just the obvious symptom. We look for the actual gap between the problem you brought us and the goal you're after." },
-      { "num": 3, "label": "BUILD", "title": "We build the right solution.", "description": "Strategy, creative, systems, or specialized support — shaped around the problem, not a predetermined package. You work directly with Sarah the whole way through." }
+      {
+        "num": 1,
+        "label": "UNDERSTAND",
+        "title": "We learn the business.",
+        "description": "Before we suggest anything, we get into the details: where you are, where you're trying to go, what's working, and what keeps getting in the way."
+      },
+      {
+        "num": 2,
+        "label": "DIAGNOSE",
+        "title": "We find what's missing.",
+        "description": "Not just the obvious symptom. We look for the actual gap between the problem you brought us and the goal you're after."
+      },
+      {
+        "num": 3,
+        "label": "BUILD",
+        "title": "We build the right solution.",
+        "description": "The strategy, the systems, and the right specialists to carry it out. Shaped around the problem, not a predetermined package."
+      },
+      {
+        "num": 4,
+        "label": "EVOLVE",
+        "title": "We stay on it.",
+        "description": "We evaluate what's working, refine our approach and adapt as your business grows."
+      }
     ]
   },
-  "pillars": [
-    {
-      "id": "strategy",
-      "onCharcoal": false,
-      "index": "01 / STRATEGY",
-      "heading": "Figure out what needs to happen.",
-      "description": "Before anything gets designed or built, we get clear on the problem — where the business actually stands, and what's really in the way of where it wants to go.",
-      "capabilities": [
-        { "title": "Positioning & brand strategy", "description": "How you talk about the business, who it's for, and why it wins against the alternative." },
-        { "title": "Market & customer research", "description": "Understanding the people you're actually selling to, not the ones you assume you are." },
-        { "title": "Growth roadmaps", "description": "A sequenced plan — what to do first, what to hold off on, and why." },
-        { "title": "Go-to-market planning", "description": "Launch and channel strategy for a new offer, product, or business." }
-      ]
-    },
-    {
-      "id": "creative",
-      "onCharcoal": true,
-      "index": "02 / CREATIVE",
-      "heading": "Make the idea tangible.",
-      "description": "Strategy that stays on a slide doesn't do anything. This is where it becomes a brand, a site, a message people actually notice and remember.",
-      "capabilities": [
-        { "title": "Brand identity", "description": "Logo, visual system, and the guidelines that keep it consistent as the business grows." },
-        { "title": "Web design & development", "description": "Sites built to load fast, hold up on mobile, and say the right thing to the right visitor." },
-        { "title": "Messaging & copy", "description": "The words across your site, deck, and sales materials — sharpened and made consistent." },
-        { "title": "Content & campaigns", "description": "Ongoing content and one-off campaigns built around what you're actually trying to move." },
-        { "title": "Creative direction", "description": "An outside eye on everything you ship, so it looks and sounds like one business." }
-      ]
-    },
-    {
-      "id": "systems",
-      "onCharcoal": false,
-      "index": "03 / SYSTEMS",
-      "heading": "Build what makes it work.",
-      "description": "The unglamorous layer underneath everything else — the workflows, tools, and infrastructure that let the business actually run without you holding it together by hand.",
-      "capabilities": [
-        { "title": "Workflow & automation", "description": "Removing the manual, repetitive work that's eating your week." },
-        { "title": "CRM & ops setup", "description": "Tools configured around how your business actually operates, not a generic template." },
-        { "title": "Digital infrastructure", "description": "The behind-the-scenes plumbing — forms, integrations, hosting — that just works." },
-        { "title": "Reporting & dashboards", "description": "A clear view of what's actually happening in the business, without digging for it." }
-      ]
-    }
-  ],
-  "waysToWork": {
-    "eyebrow": "WAYS TO WORK TOGETHER",
-    "heading": "However it makes sense to start.",
-    "options": [
-      { "title": "Strategy & roadmap engagements", "description": "A focused sprint to get clear on positioning, growth plan, or go-to-market — a defined start and end." },
-      { "title": "Individual projects", "description": "A brand, a website, a systems build — scoped around one clear deliverable." },
-      { "title": "Ongoing partnership", "description": "Month to month, no long contracts. We stay embedded as the strategy, creative, or systems keep evolving." }
-    ]
+  "systems": {
+    "heading": "Systems over dependency.",
+    "body": "Everything we build belongs to your business. Our clients stay because they value our judgment, not because they can't run without us."
   },
   "faq": {
     "eyebrow": "FAQ",
     "heading": "A few things people usually ask.",
     "items": [
-      { "question": "How long does an engagement take?", "answer": "It depends on what's being solved — a positioning and messaging pass might take a few weeks, while an ongoing systems build runs month to month for as long as it's useful. We'll scope it honestly during Understand and Diagnose." },
-      { "question": "Do I need to know which service I need?", "answer": "No. Most people come to us with a problem, not a service request. Figuring out whether it's a strategy gap, a creative gap, or a systems gap is part of the work." },
-      { "question": "Is there a contract?", "answer": "No long-term contracts — engagements run month to month, and you can step off whenever it stops making sense." },
-      { "question": "Who will I actually work with?", "answer": "Sarah, directly. No account managers, no hand-offs to a junior team you've never spoken to." }
+      {
+        "question": "How long does an engagement take?",
+        "answer": "It depends on the engagement. Advisory has a defined start and end. Leadership is ongoing, with reviews at 30, 60 and 90 days. Execution is scoped before it starts, so you know the timeline up front."
+      },
+      {
+        "question": "Do I need to know which service I need?",
+        "answer": "No. Most people come to us with a problem, not a service in mind. The first conversation is about figuring out which engagement fits, or whether we're the right fit at all."
+      },
+      {
+        "question": "Is there a contract?",
+        "answer": "Yes. Every engagement has a written agreement that spells out scope, timing and terms. We'll talk through what fits your business on the first call."
+      },
+      {
+        "question": "Who will I actually work with?",
+        "answer": "Sarah leads the strategy on every engagement and is your main point of contact. When the work needs specialists, we bring them in from the Studio 17 Network and manage them, so you're never coordinating a team yourself."
+      }
     ]
+  },
+  "closingCta": {
+    "heading": "Not sure which one fits? That's what the first conversation is for.",
+    "buttonLabel": "Start a Conversation",
+    "buttonHref": "/contact"
   }
 }

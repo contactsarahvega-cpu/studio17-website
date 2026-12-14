@@ -2,7 +2,9 @@
 // Sends the editor to GitHub's own login/authorize screen.
 exports.handler = async function (event) {
   const clientId = process.env.OAUTH_GITHUB_CLIENT_ID;
-  const siteUrl = process.env.DEPLOY_PRIME_URL || process.env.URL || "https://studio17.co";
+  // Use the address the visitor is actually on (live site or branch preview).
+  const host = event.headers && event.headers.host;
+  const siteUrl = host ? `https://${host}` : process.env.URL || "https://17studio.co";
   const redirectUri = `${siteUrl}/api/callback`;
 
   if (!clientId) {

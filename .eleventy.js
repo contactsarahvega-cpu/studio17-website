@@ -1,16 +1,21 @@
 module.exports = function (eleventyConfig) {
-  // Only .njk (templates) and .md (case studies) are processed as input --
-  // this leaves the original .html files alone so they can be diffed
-  // against the new build output before being removed.
+  // Only .njk (pages) and .md (case studies) are turned into web pages.
   eleventyConfig.setTemplateFormats(["njk", "md"]);
 
-  // Static assets: copied through untouched, same paths as today.
+  // Keep internal notes, briefs and strategy documents off the public website.
+  eleventyConfig.ignores.add("*.md");
+  eleventyConfig.ignores.add("studio17-phase1-package/**");
+  eleventyConfig.ignores.add("docs/**");
+  eleventyConfig.ignores.add("internal/**");
+  eleventyConfig.ignores.add("cargo-compass/**");
+
+  // Static assets: copied through untouched.
   eleventyConfig.addPassthroughCopy("images");
   eleventyConfig.addPassthroughCopy("styles.css");
   eleventyConfig.addPassthroughCopy("site.js");
-  eleventyConfig.addPassthroughCopy("admin");
+  eleventyConfig.addPassthroughCopy("admin/config.yml");
 
-  // Case studies: one Markdown file per case study (added later via the CMS).
+  // Case studies: one Markdown file per case study (added via the CMS).
   eleventyConfig.addCollection("caseStudies", function (collectionApi) {
     return collectionApi.getFilteredByGlob("content/case-studies/*.md").sort(function (a, b) {
       return (a.data.order || 0) - (b.data.order || 0);

@@ -374,3 +374,66 @@ p{margin:0;}
 .section-industries{background:var(--cream);padding:64px 0;border-top:1px solid rgba(32,31,28,0.1);}
 .industries-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;}
 .industry-pill{font-family:var(--font-mono);font-size:13px;letter-spacing:0.02em;color:var(--ink-text);background:var(--cream-2);border-radius:var(--radius-pill);padding:10px 18px;}
+
+/* ---- Phase 1 repositioning: additions built on the existing tokens ---- */
+.section-hero .page-eyebrow{margin-bottom:16px;}
+.hero-lead{font-family:var(--font-display);font-weight:600;font-size:clamp(18px,2.2vw,24px);line-height:1.4;color:var(--ink-text);max-width:720px;margin-top:22px;}
+.hero-sub{max-width:640px;}
+.services-head--wide h2{max-width:860px;}
+.services-head--wide p{max-width:720px;line-height:1.6;}
+.engage-grid--2{grid-template-columns:repeat(2,1fr);}
+.engage-grid .service-detail-index + h3{margin-top:4px;}
+.section-closing-line{margin-top:36px;font-family:var(--font-display);font-weight:600;font-size:clamp(17px,2vw,22px);line-height:1.45;color:var(--maroon);}
+@media (max-width:860px){.engage-grid--2{grid-template-columns:1fr;}}
+@media (min-width:600px) and (max-width:860px){.engage-grid--2{grid-template-columns:repeat(2,1fr);}}
+
+.process-grid--4{grid-template-columns:repeat(4,1fr);gap:20px;}
+.process-grid--4 .process-card{padding:32px 22px 36px;}
+.process-grid--4 .process-card h3{font-size:20px;}
+@media (max-width:1024px){.process-grid--4{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:599px){.process-grid--4{grid-template-columns:1fr;}}
+
+.section-testimonial--ruled{border-top:1px solid rgba(32,31,28,0.1);}
+.section-cta--ruled{border-top:1px solid rgba(241,234,222,0.15);}
+
+.service-how-runs{margin-top:32px;font-size:15px;line-height:1.6;color:var(--muted-light);max-width:720px;}
+.service-how-runs strong{color:var(--maroon);}
+.on-charcoal .service-how-runs{color:var(--muted-dark);}
+.on-charcoal .service-how-runs strong{color:var(--cream-2);}
+.section-service-detail + .section-process-detail{border-top:1px solid rgba(32,31,28,0.1);}
+.section-systems-short .services-head h2{font-size:clamp(26px,3.2vw,36px);}
+
+.service-offer-list--cols2{grid-template-columns:repeat(2,1fr);margin-top:32px;}
+@media (max-width:760px){.service-offer-list--cols2{grid-template-columns:1fr;}}
+.shows-up-note{margin-top:28px;font-size:14px;line-height:1.7;color:var(--muted-dark);max-width:760px;}
+
+.industry-group-label{font-family:var(--font-mono);font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--maroon);font-weight:700;margin-top:44px;}
+.industry-focus .industries-list{margin-top:18px;}
+.industry-pill--focus{background:var(--maroon);color:var(--cream-2);font-size:15px;padding:14px 24px;}
+.industry-categories{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 40px;margin-top:22px;}
+.industry-category h4{margin:0;font-size:14px;font-weight:700;color:var(--muted-light);}
+.industry-category .industries-list{margin-top:12px;gap:8px;}
+.industry-pill--small{font-size:12px;padding:8px 14px;}
+@media (max-width:760px){.industry-categories{grid-template-columns:1fr;}}
+
+.choice-group{border:0;padding:0;margin:16px 0 0;min-width:0;}
+.choice-group legend{font-family:var(--font-mono);font-size:12px;letter-spacing:0.08em;color:var(--muted-light);padding:0;margin-bottom:10px;}
+.choice-list{display:flex;flex-wrap:wrap;gap:10px;}
+.choice{position:relative;cursor:pointer;}
+.choice input{position:absolute;opacity:0;width:1px;height:1px;}
+.choice span{display:inline-block;font-size:14px;padding:11px 16px;border-radius:var(--radius-pill);border:1.5px solid rgba(32,31,28,0.18);background:var(--cream-2);}
+.choice input:checked + span{border-color:var(--maroon);background:var(--maroon);color:var(--cream-2);}
+.choice input:focus-visible + span{outline:3px solid var(--maroon);outline-offset:3px;}
+
+.footer-lines{display:flex;flex-direction:column;gap:4px;text-align:right;}
+@media (max-width:560px){.footer-lines{text-align:left;}}
+
+@media (max-width:560px){
+  .nav .wrap{gap:10px;}
+  .nav-logo{max-width:112px;}
+  .nav.is-scrolled .nav-logo{max-width:92px;}
+  .nav.is-scrolled .wrap{padding:10px 14px;}
+  .nav-right{gap:10px;}
+  .nav-cta{font-size:12px;padding:10px 12px;}
+}
+.services-head h2,.section-cta h2,.page-hero h1{text-wrap:balance;}

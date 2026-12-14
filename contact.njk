@@ -1,9 +1,9 @@
 ---
 layout: base.njk
-title: "Start a Conversation — Studio 17"
-description: "Start a conversation with Studio 17. Tell us what you're working on — strategy, creative, or systems — and we'll figure out what needs to happen next."
+title: "Start a Conversation | Studio 17"
+description: "Tell us where your business stands and what needs to happen next. We'll review it and reach out to set up a first conversation."
 permalink: "contact.html"
-canonical: "contact.html"
+canonical: "contact"
 navActive: null
 extraScripts: |
   <script>
@@ -29,12 +29,27 @@ extraScripts: |
         if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
       }
 
-      serviceOptions.forEach(function (opt) {
-        opt.addEventListener('click', function () {
-          serviceOptions.forEach(function (o) { o.classList.remove('is-selected'); });
-          opt.classList.add('is-selected');
-          serviceInput.value = opt.getAttribute('data-service');
+      function selectOption(opt) {
+        serviceOptions.forEach(function (o) {
+          o.classList.toggle('is-selected', o === opt);
+          o.setAttribute('aria-checked', o === opt ? 'true' : 'false');
         });
+        serviceInput.value = opt.getAttribute('data-service');
+      }
+      serviceOptions.forEach(function (opt) {
+        opt.addEventListener('click', function () { selectOption(opt); });
+        opt.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectOption(opt); }
+        });
+      });
+
+      // Enter in a text field moves to the next step instead of submitting early.
+      form.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && e.target.tagName === 'INPUT' && current < 4) {
+          e.preventDefault();
+          var next = form.querySelector('[data-panel="' + current + '"] [data-next]');
+          if (next) next.click();
+        }
       });
 
       function validatePanel(step) {
@@ -52,7 +67,9 @@ extraScripts: |
         var ok = true;
         var firstBad = null;
         required.forEach(function (field) {
-          var bad = field.value.trim() === '';
+          var bad = field.type === 'radio'
+            ? !form.querySelector('input[name="' + field.name + '"]:checked')
+            : field.value.trim() === '';
           if (field.type === 'email' && !bad) {
             bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim());
           }
@@ -84,9 +101,16 @@ extraScripts: |
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending…';
         // No preventDefault here: this is a real form submission. The browser
-        // POSTs natively to Netlify (action="thank-you.html"), which is what
+        // POSTs natively to Netlify (action="/thank-you"), which is what
         // actually captures the submission -- no fetch/AJAX timing involved,
         // so there's nothing for a browser's navigation/gesture policy to block.
+      });
+
+      // Coming back with the browser's Back button: re-enable the submit button.
+      window.addEventListener('pageshow', function () {
+        var submitBtn = document.getElementById('inquirySubmitBtn');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Start a Conversation';
       });
     })();
   </script>
@@ -94,8 +118,8 @@ extraScripts: |
   <section class="page-hero">
     <div class="wrap reveal">
       <p class="page-eyebrow">GET IN TOUCH</p>
-      <h1 class="page-title" data-split>Not sure what you need? Let's start there.</h1>
-      <p class="page-sub">Tell us what's going on in the business — even if it's messy or half-formed. We'll figure out the rest together.</p>
+      <h1 class="page-title" data-split>Tell us where things stand.</h1>
+      <p class="page-sub">A few questions so we understand the business before we talk. It doesn't need to be polished. That's what the call is for.</p>
     </div>
   </section>
 
@@ -132,49 +156,49 @@ extraScripts: |
           </p>
           <input type="hidden" name="service_interest" id="fieldServiceInterest">
 
-          <!-- STEP 1: what they're looking for help with -->
+          <!-- STEP 1: what brings them in -->
           <div class="inquiry-panel is-active" data-panel="1">
             <span class="inquiry-panel-label">Step one</span>
-            <h2>What are you looking for help with?</h2>
-            <p class="inquiry-panel-sub">Pick whichever is closest — we'll dig into the specifics on the call.</p>
-            <div class="service-options" id="serviceOptions">
-              <div class="service-option" data-service="Strategy & Systems">
-                <div class="service-option-radio"></div>
+            <h2 id="step1Heading">What brings you to Studio 17?</h2>
+            <p class="inquiry-panel-sub">Pick whichever is closest. We'll get into the specifics on the call.</p>
+            <div class="service-options" id="serviceOptions" role="radiogroup" aria-labelledby="step1Heading">
+              <div class="service-option" data-service="I need a strategic second opinion" role="radio" aria-checked="false" tabindex="0">
+                <div class="service-option-radio" aria-hidden="true"></div>
                 <div>
-                  <p class="service-option-title">Strategy &amp; Systems</p>
-                  <p class="service-option-desc">1:1 sessions plus infrastructure built around your business.</p>
+                  <p class="service-option-title">I need a strategic second opinion</p>
+                  <p class="service-option-desc">An outside read on a decision, a plan, or what's not working.</p>
                 </div>
               </div>
-              <div class="service-option" data-service="Brand & Visibility Advisory">
-                <div class="service-option-radio"></div>
+              <div class="service-option" data-service="I need someone to lead our marketing" role="radio" aria-checked="false" tabindex="0">
+                <div class="service-option-radio" aria-hidden="true"></div>
                 <div>
-                  <p class="service-option-title">Brand &amp; Visibility Advisory</p>
-                  <p class="service-option-desc">Ongoing strategic partner for content, brand, and direction.</p>
+                  <p class="service-option-title">I need someone to lead our marketing</p>
+                  <p class="service-option-desc">Ongoing direction without hiring a full-time executive.</p>
                 </div>
               </div>
-              <div class="service-option" data-service="Marketing Gap Audit">
-                <div class="service-option-radio"></div>
+              <div class="service-option" data-service="I need the right specialists for a project" role="radio" aria-checked="false" tabindex="0">
+                <div class="service-option-radio" aria-hidden="true"></div>
                 <div>
-                  <p class="service-option-title">Marketing Gap Audit</p>
-                  <p class="service-option-desc">A focused session to identify what's broken and what to fix first.</p>
+                  <p class="service-option-title">I need the right specialists for a project</p>
+                  <p class="service-option-desc">A brand, a website, content or systems, managed under one strategy.</p>
                 </div>
               </div>
-              <div class="service-option" data-service="Content & Execution Support">
-                <div class="service-option-radio"></div>
+              <div class="service-option" data-service="We're growing, but our marketing has no direction" role="radio" aria-checked="false" tabindex="0">
+                <div class="service-option-radio" aria-hidden="true"></div>
                 <div>
-                  <p class="service-option-title">Content &amp; Execution Support</p>
-                  <p class="service-option-desc">Social media, templates, newsletters, email, or PR.</p>
+                  <p class="service-option-title">We're growing, but our marketing has no direction</p>
+                  <p class="service-option-desc">Plenty happening, nobody steering.</p>
                 </div>
               </div>
-              <div class="service-option" data-service="Not sure yet">
-                <div class="service-option-radio"></div>
+              <div class="service-option" data-service="I'm not sure yet" role="radio" aria-checked="false" tabindex="0">
+                <div class="service-option-radio" aria-hidden="true"></div>
                 <div>
-                  <p class="service-option-title">Not sure yet</p>
+                  <p class="service-option-title">I'm not sure yet</p>
                   <p class="service-option-desc">That's fine. We'll figure it out together.</p>
                 </div>
               </div>
             </div>
-            <p class="inquiry-error" id="error1"></p>
+            <p class="inquiry-error" id="error1" role="alert"></p>
             <div class="inquiry-nav">
               <span></span>
               <button type="button" class="btn btn--solid" data-next="2">Next</button>
@@ -189,18 +213,18 @@ extraScripts: |
             <div class="form-row-2">
               <div class="form-field">
                 <label for="fieldFirstName">First name</label>
-                <input type="text" id="fieldFirstName" name="first_name" required>
+                <input type="text" id="fieldFirstName" name="first_name" autocomplete="given-name" required>
               </div>
               <div class="form-field">
                 <label for="fieldLastName">Last name</label>
-                <input type="text" id="fieldLastName" name="last_name" required>
+                <input type="text" id="fieldLastName" name="last_name" autocomplete="family-name" required>
               </div>
             </div>
             <div class="form-field" style="margin-top:16px;">
               <label for="fieldEmail">Email address</label>
-              <input type="email" id="fieldEmail" name="email" required>
+              <input type="email" id="fieldEmail" name="email" autocomplete="email" required>
             </div>
-            <p class="inquiry-error" id="error2"></p>
+            <p class="inquiry-error" id="error2" role="alert"></p>
             <div class="inquiry-nav">
               <button type="button" class="inquiry-back" data-back="1">← Back</button>
               <button type="button" class="btn btn--solid" data-next="3">Next</button>
@@ -214,17 +238,35 @@ extraScripts: |
             <p class="inquiry-panel-sub">This helps us come prepared so we make the most of the call.</p>
             <div class="form-field">
               <label for="fieldBusiness">Business name</label>
-              <input type="text" id="fieldBusiness" name="business_name" required>
+              <input type="text" id="fieldBusiness" name="business_name" autocomplete="organization" required>
             </div>
             <div class="form-field" style="margin-top:16px;">
-              <label for="fieldAbout">What does your business do?</label>
-              <textarea id="fieldAbout" name="about_business" required placeholder="Give us a quick overview of what you do and who you serve."></textarea>
+              <label for="fieldWebsite">Business website (optional)</label>
+              <input type="text" id="fieldWebsite" name="website" autocomplete="url" inputmode="url">
             </div>
             <div class="form-field" style="margin-top:16px;">
-              <label for="fieldChallenge">What's your biggest challenge right now?</label>
-              <textarea id="fieldChallenge" name="challenge" required placeholder="Be as specific as you can. The more honest, the better."></textarea>
+              <label for="fieldType">What kind of business are you?</label>
+              <select id="fieldType" name="business_type" required>
+                <option value="" disabled selected>Select one</option>
+                <option>Private practice or healthcare</option>
+                <option>Law firm</option>
+                <option>Professional services</option>
+                <option>Founder-led business</option>
+                <option>Nonprofit or organization</option>
+                <option>Other</option>
+              </select>
             </div>
-            <p class="inquiry-error" id="error3"></p>
+            <fieldset class="choice-group">
+              <legend>Who handles your marketing right now?</legend>
+              <div class="choice-list">
+                <label class="choice"><input type="radio" name="marketing_owner" value="Me" required><span>Me</span></label>
+                <label class="choice"><input type="radio" name="marketing_owner" value="Someone on my team" required><span>Someone on my team</span></label>
+                <label class="choice"><input type="radio" name="marketing_owner" value="An agency or freelancer" required><span>An agency or freelancer</span></label>
+                <label class="choice"><input type="radio" name="marketing_owner" value="A mix" required><span>A mix</span></label>
+                <label class="choice"><input type="radio" name="marketing_owner" value="Nobody, really" required><span>Nobody, really</span></label>
+              </div>
+            </fieldset>
+            <p class="inquiry-error" id="error3" role="alert"></p>
             <div class="inquiry-nav">
               <button type="button" class="inquiry-back" data-back="2">← Back</button>
               <button type="button" class="btn btn--solid" data-next="4">Next</button>
@@ -235,9 +277,17 @@ extraScripts: |
           <div class="inquiry-panel" data-panel="4">
             <span class="inquiry-panel-label">Step four</span>
             <h2>Final details.</h2>
-            <p class="inquiry-panel-sub">Last thing, then you can pick a time to talk.</p>
+            <p class="inquiry-panel-sub">Last thing, then send it our way.</p>
             <div class="form-field">
-              <label for="fieldBudget">Monthly marketing budget (approximate)</label>
+              <label for="fieldChallenge">What's your biggest challenge right now?</label>
+              <textarea id="fieldChallenge" name="challenge" required placeholder="Be as specific as you can. The more honest, the better."></textarea>
+            </div>
+            <div class="form-field" style="margin-top:16px;">
+              <label for="fieldGoal">What needs to happen in the next 6 to 12 months?</label>
+              <input type="text" id="fieldGoal" name="goal_6_12_months" placeholder="The one thing that would make this year a win.">
+            </div>
+            <div class="form-field" style="margin-top:16px;">
+              <label for="fieldBudget">Approximate monthly marketing investment</label>
               <select id="fieldBudget" name="budget" required>
                 <option value="" disabled selected>Select a range</option>
                 <option>Under $500/mo</option>
@@ -248,12 +298,12 @@ extraScripts: |
                 <option>Not sure yet</option>
               </select>
             </div>
-            <p class="inquiry-error" id="error4"></p>
+            <p class="inquiry-error" id="error4" role="alert"></p>
             <div class="inquiry-nav">
               <button type="button" class="inquiry-back" data-back="3">← Back</button>
-              <button type="submit" class="btn btn--solid" id="inquirySubmitBtn">Book My Free Call</button>
+              <button type="submit" class="btn btn--solid" id="inquirySubmitBtn">Start a Conversation</button>
             </div>
-            <p class="form-note" style="margin-top:14px;font-size:13px;color:var(--muted-light);">Your info stays private. No spam, ever. Submitting takes you straight to the booking calendar.</p>
+            <p class="form-note" style="margin-top:14px;font-size:13px;color:var(--muted-light);">Your info stays private. No spam, ever.</p>
           </div>
         </form>
       </div>
@@ -262,10 +312,10 @@ extraScripts: |
         <h3>PREFER TO REACH OUT DIRECTLY?</h3>
         <div class="contact-direct-list">
           <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-          <a href="{{ site.instagramUrl }}" target="_blank" rel="noopener">Instagram — @thestudio17co</a>
+          <a href="{{ site.instagramUrl }}" target="_blank" rel="noopener">Instagram: @thestudio17co</a>
           <a href="{{ site.linkedinUrl }}" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-        <p class="contact-direct-note">Work directly with Sarah. Month to month, no long contracts, nationwide.</p>
+        <p class="contact-direct-note">Founder-led strategy. Expert-led execution. Based in South Florida, working with businesses nationwide.</p>
       </div>
     </div>
   </section>

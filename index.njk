@@ -9,8 +9,10 @@ navActive: "home"
 ---
   <section class="section-hero">
     <div class="wrap">
+      <p class="page-eyebrow">{{ home.hero.eyebrow }}</p>
       <h1 class="hero-title" data-split>{{ home.hero.title }}</h1>
-      <p class="hero-sub">{{ home.hero.subtitle }}</p>
+      <p class="hero-lead">{{ home.hero.subtitle }}</p>
+      <p class="hero-sub">{{ home.hero.body }}</p>
       <div class="hero-ctas">
         <a href="{{ home.hero.primaryCtaHref }}" class="btn btn--solid">{{ home.hero.primaryCtaLabel }}</a>
         <a href="{{ home.hero.secondaryCtaHref }}" class="btn btn--ghost">{{ home.hero.secondaryCtaLabel }}</a>
@@ -26,7 +28,7 @@ navActive: "home"
 
   <section class="section-trusted" id="trusted">
     <div class="wrap">
-      <p class="trusted-eyebrow">SELECTED CLIENTS + PARTNERS</p>
+      <p class="trusted-eyebrow">{{ home.clientsEyebrow }}</p>
       <div class="marquee">
         <div class="marquee-track">
           {% for c in home.clients %}<img src="{{ c.logo }}" width="{{ c.width }}" height="{{ c.height }}" alt="{{ c.name }}" class="marquee-item">
@@ -34,6 +36,27 @@ navActive: "home"
           {% endfor %}
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section-engage" id="who-we-work-with">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="services-eyebrow">{{ home.whoWeWorkWith.eyebrow }}</p>
+        <div class="services-head services-head--wide">
+          <h2>{{ home.whoWeWorkWith.heading }}</h2>
+          <p>{{ home.whoWeWorkWith.subtitle }}</p>
+        </div>
+      </div>
+      <div class="engage-grid engage-grid--2" data-stagger="90">
+        {% for card in home.whoWeWorkWith.cards %}
+        <div class="engage-card reveal">
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="section-closing-line reveal">{{ home.whoWeWorkWith.closingLine }}</p>
     </div>
   </section>
 
@@ -59,22 +82,44 @@ navActive: "home"
 
   <section class="section-services" id="what-we-do">
     <div class="wrap">
-      <p class="services-eyebrow reveal">{{ home.servicesPreview.eyebrow }}</p>
+      <p class="services-eyebrow reveal">{{ home.engagements.eyebrow }}</p>
       <div class="services-head reveal">
-        <h2>{{ home.servicesPreview.heading }}</h2>
-        <p>{{ home.servicesPreview.subtitle }}</p>
+        <h2>{{ home.engagements.heading }}</h2>
+        <p>{{ home.engagements.subtitle }}</p>
       </div>
       <div class="engage-grid" data-stagger="90">
-        {% for item in home.servicesPreview.items %}
+        {% for item in home.engagements.items %}
         <div class="engage-card reveal">
           <span class="service-detail-index">{{ item.index }}</span>
           <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
         </div>
         {% endfor %}
       </div>
       <div class="services-preview-cta reveal">
-        <a href="{{ home.servicesPreview.ctaHref }}" class="btn btn--ghost">{{ home.servicesPreview.ctaLabel }}</a>
+        <a href="{{ home.engagements.ctaHref }}" class="btn btn--ghost">{{ home.engagements.ctaLabel }}</a>
       </div>
+    </div>
+  </section>
+
+  <section class="section-engage" id="network">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="services-eyebrow">{{ home.network.eyebrow }}</p>
+        <div class="services-head services-head--wide">
+          <h2>{{ home.network.heading }}</h2>
+          <p>{{ home.network.body }}</p>
+        </div>
+      </div>
+      <div class="engage-grid" data-stagger="90">
+        {% for point in home.network.points %}
+        <div class="engage-card reveal">
+          <h3>{{ point.title }}</h3>
+          <p>{{ point.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="section-closing-line reveal">{{ home.network.closingLine }}</p>
     </div>
   </section>
 
@@ -85,7 +130,7 @@ navActive: "home"
         <h2>{{ home.howItWorks.heading }}</h2>
         <p>{{ home.howItWorks.subtitle }}</p>
       </div>
-      <div class="process-grid" data-stagger="110">
+      <div class="process-grid process-grid--4" data-stagger="110">
         {% for step in home.howItWorks.steps %}
         <div class="process-card reveal">
           <span class="process-num" aria-hidden="true">{{ step.num }}</span>
@@ -98,7 +143,27 @@ navActive: "home"
     </div>
   </section>
 
-  <section class="section-testimonial">
+  <section class="section-engage" id="systems">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="services-eyebrow">{{ home.systems.eyebrow }}</p>
+        <div class="services-head services-head--wide">
+          <h2>{{ home.systems.heading }}</h2>
+          <p>{{ home.systems.body }}</p>
+        </div>
+      </div>
+      <div class="engage-grid" data-stagger="90">
+        {% for point in home.systems.points %}
+        <div class="engage-card reveal">
+          <h3>{{ point.title }}</h3>
+          <p>{{ point.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-testimonial section-testimonial--ruled">
     <div class="wrap testimonial-wrap reveal">
       <p class="testimonial-quote"><span class="qmark">"</span>{{ home.testimonial.quote }}<span class="qmark">"</span></p>
       <p class="testimonial-attr">{{ home.testimonial.attribution }}</p>
