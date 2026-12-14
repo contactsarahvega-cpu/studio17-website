@@ -148,6 +148,27 @@
         "width": 130,
         "height": 23,
         "tag": "TECHNOLOGY"
+      },
+      {
+        "name": "PoshGRC",
+        "logo": "images/client-poshgrc.png",
+        "width": 570,
+        "height": 160,
+        "tag": "CYBERSECURITY COMPLIANCE"
+      },
+      {
+        "name": "Tu Farmacia",
+        "logo": "images/client-tufarmacia.png",
+        "width": 245,
+        "height": 220,
+        "tag": "COMMUNITY PHARMACY"
+      },
+      {
+        "name": "Cargo Compass",
+        "logo": "images/client-cargocompass.png",
+        "width": 731,
+        "height": 120,
+        "tag": "TRADE COMPLIANCE CONSULTING"
       }
     ]
   },

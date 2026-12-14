@@ -4,7 +4,7 @@
     "description": "Strategic advisory, fractional marketing leadership and expert-led execution for established businesses. Founder-led, based in South Florida, working nationwide."
   },
   "hero": {
-    "eyebrow": "INDEPENDENT MARKETING CONSULTANCY",
+    "eyebrow": "",
     "title": "We build what's missing.",
     "subtitle": "Strategic direction. The right specialists. One person accountable for the whole thing.",
     "body": "We help established businesses figure out what their marketing actually needs, then bring in the expertise to build it. Strategy first, execution by the right people.",
@@ -58,6 +58,24 @@
       "logo": "images/client-airportcurator.png",
       "width": 337,
       "height": 150
+    },
+    {
+      "name": "PoshGRC",
+      "logo": "images/client-poshgrc.png",
+      "width": 570,
+      "height": 160
+    },
+    {
+      "name": "Tu Farmacia",
+      "logo": "images/client-tufarmacia.png",
+      "width": 245,
+      "height": 220
+    },
+    {
+      "name": "Cargo Compass",
+      "logo": "images/client-cargocompass.png",
+      "width": 731,
+      "height": 120
     }
   ],
   "whoWeWorkWith": {

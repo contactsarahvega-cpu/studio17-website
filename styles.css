@@ -437,3 +437,19 @@ p{margin:0;}
   .nav-cta{font-size:12px;padding:10px 12px;}
 }
 .services-head h2,.section-cta h2,.page-hero h1{text-wrap:balance;}
+
+/* Small spaced-caps labels use the headline font */
+.page-eyebrow,.trusted-eyebrow,.stats-eyebrow,.services-eyebrow,.process-eyebrow,.process-label,.process-detail-body .process-detail-label,.service-detail-index,.work-card-tag,.industry-group-label,.inquiry-panel-label,.inquiry-step-label,.contact-info h3,.contact-direct h3,.footer-col h4{font-family:var(--font-display);font-weight:600;font-size:11px;letter-spacing:0.08em;line-height:1.6;}
+
+/* How it works: light cards on the dark band */
+.process-card{background:var(--cream-2);}
+.process-card h3{color:var(--ink-text);}
+.process-card p{color:var(--muted-light);}
+.process-num{color:rgba(124,16,36,0.08);}
+
+/* Tu Farmacia's logo is stacked, so it needs more height to stay readable */
+.marquee-item[alt="Tu Farmacia"]{max-height:58px;}
+.work-card-logo[alt="Tu Farmacia"]{max-height:68px;}
+
+/* Phones: one client card per row (an earlier rule was being overridden) */
+@media (max-width:560px){.work-grid{grid-template-columns:1fr;}.work-card{min-height:0;}}

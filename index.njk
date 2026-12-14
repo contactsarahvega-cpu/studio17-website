@@ -9,7 +9,7 @@ navActive: "home"
 ---
   <section class="section-hero">
     <div class="wrap">
-      <p class="page-eyebrow">{{ home.hero.eyebrow }}</p>
+      {% if home.hero.eyebrow %}<p class="page-eyebrow">{{ home.hero.eyebrow }}</p>{% endif %}
       <h1 class="hero-title" data-split>{{ home.hero.title }}</h1>
       <p class="hero-lead">{{ home.hero.subtitle }}</p>
       <p class="hero-sub">{{ home.hero.body }}</p>
